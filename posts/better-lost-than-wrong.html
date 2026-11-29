@@ -6,6 +6,7 @@
 <title>Better lost than wrong · Javier Chaos</title>
 <meta name="description" content="A side project, one small detector, a 1 ms tracker and a rule: better lost than wrong.">
 <meta name="author" content="Javier Chaos">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://jachaos.github.io/posts/better-lost-than-wrong.html">
 <link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
 <meta property="og:type" content="article">
@@ -17,15 +18,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html">Javier Chaos</a>
+  <nav class="topnav" aria-label="Site">
+    <a class="opt" href="../index.html#projects">Projects</a>
+    <a class="opt" href="../index.html#posts">Posts &amp; articles</a>
+    <a class="hot" href="https://github.com/jachaos">GitHub ↗</a>
+  </nav>
+</div></header>
 
-<header class="bar"><a href="../index.html">Javier Chaos</a><span>No. 1 of 9</span></header>
-<main class="entry">
-  <p class="eyebrow">No. 1 · Post</p>
+<section class="entry-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#posts">Posts and articles</a> / No. 1</p>
+  <p class="label"><b>No. 1</b> · Post</p>
   <h1>Better lost than wrong</h1>
-  <figure><img src="../img/drone.jpg" width="1200" height="875" alt="Detector alone on the clean exam: recall against false alarms for each YOLO26-s model; cv15, the adopted one, finds 93.3 % of drones at 3.6 false boxes per 100 frames"><figcaption>From the technical report: every model tried, drones found against false boxes. The adopted one is cv15.</figcaption></figure>
+</div></section>
+<main class="entry">
+  <figure><img src="../img/drone.jpg" width="1200" height="875" alt="Detector alone on the clean exam: recall against false alarms for each YOLO26-s model; cv15, the adopted one, finds 93.3 % of drones at 3.6 false boxes per 100 frames"><figcaption><b>Fig.</b>From the technical report: every model tried, drones found against false boxes. The adopted one is cv15.</figcaption></figure>
   <div class="body">
 <p>A side project, one small detector, a 1 ms tracker and a rule: better lost than wrong.</p>
 <p>I wanted a quadcopter to find another drone with just its camera and follow it without ever switching to the wrong target. The result: a single-class YOLO26-s detector (9.5 M parameters, trained on ~35,000 images from public datasets plus my own footage), a deliberately dumb template tracker that costs about one millisecond per frame, and a lot of test discipline.</p>
@@ -34,17 +48,16 @@
 <p>Full 27-page technical report (evaluation protocol, model history, tracker comparison, open problems) on GitHub: <a href="https://github.com/jachaos/drone-escort-detector">jachaos/drone-escort-detector</a></p>
 <p>Questions and disagreements welcome.</p>
   </div>
-  <p class="source"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7525932731864891392/">Originally posted on LinkedIn →</a></p>
-  <aside class="projects">
-    <h2>Project</h2>
-    <ul><li><strong>drone-escort-detector</strong><span>Detecting and escorting a drone from another drone.</span>
-      <span class="actions"><a class="btn" href="https://github.com/jachaos/drone-escort-detector">Code on GitHub →</a><a class="btn ghost" href="../projects/drone-escort-detector.html">All 1 posts →</a></span></li></ul>
-  </aside>
-  <nav class="pager"><span></span><a class="next" href="ocr-not-allowed-to-guess.html"><span>Newer · No. 2 →</span>What if an OCR engine is not allowed to guess?</a></nav>
+  <div class="after">
+    <a class="source" href="https://www.linkedin.com/feed/update/urn:li:activity:7525932731864891392/">Originally posted on LinkedIn ↗</a>
+    <ul class="pbox"><li><p class="label">Project</p><h3>drone-escort-detector</h3><p>Detecting and escorting a drone from another drone.</p>
+      <div class="actions"><a class="btn" href="https://github.com/jachaos/drone-escort-detector"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="../projects/drone-escort-detector.html">All 1 post →</a></div></li></ul>
+    <nav class="pager" aria-label="More posts"><span></span><a class="next" href="ocr-not-allowed-to-guess.html"><b>Newer · No. 2 →</b><span>What if an OCR engine is not allowed to guess?</span></a></nav>
+  </div>
 </main>
-<footer class="foot">
-  <p>Javier Chaos · <a href="https://github.com/jachaos">GitHub</a> · <a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a> · <a href="../feed.xml">RSS</a></p>
-  <p class="small">Text and figures by Javier Chaos unless a caption says otherwise.</p>
-</footer>
+<footer class="foot"><div class="wrap">
+  <div><strong>Javier Chaos</strong><small>Hands-on Tech Lead & Software Architect</small></div>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="../feed.xml">RSS</a><a href="https://github.com/jachaos?tab=repositories">All repositories ↗</a></nav>
+</div></footer>
 </body>
 </html>
