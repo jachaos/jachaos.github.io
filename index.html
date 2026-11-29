@@ -6,6 +6,7 @@
 <title>Javier Chaos · Posts, articles and projects</title>
 <meta name="description" content="Javier Chaos, Hands-on Tech Lead &amp; Software Architect. Technical write-ups and the projects behind them.">
 <meta name="author" content="Javier Chaos">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://jachaos.github.io/">
 <link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
 <meta property="og:type" content="website">
@@ -17,109 +18,163 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">Javier Chaos</a>
+  <nav class="topnav" aria-label="Site">
+    <a class="opt" href="index.html#projects">Projects</a>
+    <a class="opt" href="index.html#posts">Posts &amp; articles</a>
+    <a class="hot" href="https://github.com/jachaos">GitHub ↗</a>
+  </nav>
+</div></header>
 
-<header class="top">
-  <h1>Javier Chaos</h1>
-  <p class="tag">Hands-on Tech Lead & Software Architect</p>
-  <p class="links"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="feed.xml">RSS</a></p>
-</header>
-<main class="wrap">
-  <section class="projects-top" aria-labelledby="h-projects">
-    <h2 id="h-projects">Projects</h2>
+<section class="hero"><div class="wrap">
+  <p class="label">Index</p>
+  <div class="hero-row">
+    <div>
+      <h1>Javier Chaos</h1>
+      <p class="tag">Hands-on Tech Lead & Software Architect</p>
+    </div>
+    <div class="hero-links">
+      <a class="btn" href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a>
+      <a class="btn solid" href="https://github.com/jachaos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>GitHub</a>
+      <a class="btn" href="feed.xml">RSS</a>
+    </div>
+  </div>
+</div></section>
+<main>
+  <section class="section" id="projects"><div class="wrap">
+    <div class="sec-head">
+      <div><p class="label"><b>01</b> // Open-source projects</p><h2>Projects</h2></div>
+      <a class="more" href="https://github.com/jachaos?tab=repositories">All repositories on GitHub ↗</a>
+    </div>
     <ul class="proj-grid">
 <li class="proj">
-  <h3>archive-ocr-engine</h3>
+  <p class="label">Repo // 01</p>
+  <h3><a href="https://github.com/jachaos/archive-ocr-engine">archive-ocr-engine</a></h3>
   <p>An OCR engine for a historical archive that is not allowed to invent text.</p>
   <ul class="stack"><li>Python</li><li>PaddleOCR</li><li>Local LLMs</li><li>OpenCV</li></ul>
-  <p class="actions"><a class="btn" href="https://github.com/jachaos/archive-ocr-engine">Code on GitHub →</a><a class="btn ghost" href="projects/archive-ocr-engine.html">8 posts →</a></p>
+  <div class="actions"><a class="btn" href="https://github.com/jachaos/archive-ocr-engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="projects/archive-ocr-engine.html">8 posts →</a></div>
 </li>
 <li class="proj">
-  <h3>LimpiaPáginas</h3>
+  <p class="label">Repo // 02</p>
+  <h3><a href="https://github.com/jachaos/limpiapaginas">LimpiaPáginas</a></h3>
   <p>Visual editor to clean scanned pages before OCR. MIT licence.</p>
   <ul class="stack"><li>Python</li><li>OpenCV</li><li>GPU optional</li></ul>
-  <p class="actions"><a class="btn" href="https://github.com/jachaos/limpiapaginas">Code on GitHub →</a><a class="btn ghost" href="projects/limpiapaginas.html">1 post →</a></p>
+  <div class="actions"><a class="btn" href="https://github.com/jachaos/limpiapaginas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="projects/limpiapaginas.html">1 post →</a></div>
 </li>
 <li class="proj">
-  <h3>drone-escort-detector</h3>
+  <p class="label">Repo // 03</p>
+  <h3><a href="https://github.com/jachaos/drone-escort-detector">drone-escort-detector</a></h3>
   <p>Detecting and escorting a drone from another drone.</p>
   <ul class="stack"><li>YOLO</li><li>Tracking</li><li>Edge AI</li></ul>
-  <p class="actions"><a class="btn" href="https://github.com/jachaos/drone-escort-detector">Code on GitHub →</a><a class="btn ghost" href="projects/drone-escort-detector.html">1 post →</a></p>
+  <div class="actions"><a class="btn" href="https://github.com/jachaos/drone-escort-detector"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="projects/drone-escort-detector.html">1 post →</a></div>
 </li>
     </ul>
-    <p class="allrepos"><a href="https://github.com/jachaos?tab=repositories">All repositories on GitHub →</a></p>
-  </section>
-  <section aria-labelledby="h-posts">
-    <h2 id="h-posts">Posts and articles</h2>
-    <nav class="chips" aria-label="Filter by project"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="ocr">archive-ocr-engine</button><button class="chip" data-filter="lp">LimpiaPáginas</button><button class="chip" data-filter="drone">drone-escort-detector</button></nav>
+  </div></section>
+  <section class="section" id="posts"><div class="wrap">
+    <div class="sec-head">
+      <div><p class="label"><b>02</b> // Field notes &amp; technical essays</p><h2>Posts and articles</h2></div>
+      <nav class="chips" aria-label="Filter by project"><button class="chip on" data-filter="all">All<span>(9)</span></button><button class="chip" data-filter="ocr">archive-ocr-engine<span>(8)</span></button><button class="chip" data-filter="lp">LimpiaPáginas<span>(1)</span></button><button class="chip" data-filter="drone">drone-escort-detector<span>(1)</span></button></nav>
+    </div>
     <ol class="grid">
 <li class="card" data-projects="ocr">
   <a href="posts/should-we-restore-the-plates-with-ai.html">
     <span class="frame"><img src="img/plates-thumb.jpg" width="640" height="621" alt="Four plates from a late-19th-century Spanish army manual of rifle gymnastics, each next to an AI redraw in colour" loading="lazy"></span>
-    <span class="meta"><span class="num">No. 9</span><span class="kind kind-post">Post</span></span>
-    <span class="title">Should we restore the plates with AI?</span>
+    <span class="card-body">
+      <span class="card-meta"><span class="num">No. 9</span><span class="kind">Post</span></span>
+      <span class="title">Should we restore the plates with AI?</span>
+      <span class="proj-name">archive-ocr-engine</span>
+    </span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/match-days.html">
     <span class="frame contain"><img src="img/match-days-thumb.jpg" width="640" height="360" alt="Illustration, before and after: working on a laptop when match-day blocks cut the connection, and working normally through Cloudflare Tunnel and Zero Trust" loading="lazy"></span>
-    <span class="meta"><span class="num">No. 8</span><span class="kind kind-post">Post</span></span>
-    <span class="title">On match days, part of the internet goes dark</span>
+    <span class="card-body">
+      <span class="card-meta"><span class="num">No. 8</span><span class="kind">Post</span></span>
+      <span class="title">On match days, part of the internet goes dark</span>
+      <span class="proj-name">archive-ocr-engine</span>
+    </span>
   </a>
 </li>
 <li class="card" data-projects="lp ocr">
   <a href="posts/cleaning-a-page-is-a-recipe.html">
     <span class="frame"><img src="img/limpiapaginas-thumb.jpg" width="640" height="745" alt="LimpiaPáginas editor: a page-cleaning recipe as connected boxes, with the text lines found by the neural detector in green" loading="lazy"></span>
-    <span class="meta"><span class="num">No. 7</span><span class="kind kind-post">Post</span></span>
-    <span class="title">Cleaning a scanned page is a recipe</span>
+    <span class="card-body">
+      <span class="card-meta"><span class="num">No. 7</span><span class="kind">Post</span></span>
+      <span class="title">Cleaning a scanned page is a recipe</span>
+      <span class="proj-name">LimpiaPáginas · archive-ocr-engine</span>
+    </span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/not-every-page-arrives-clean.html">
     <span class="frame"><img src="img/page-clean-thumb.jpg" width="640" height="747" alt="Page 96 of an 1851 book before and after cleaning, with a zoom on the mirrored show-through" loading="lazy"></span>
-    <span class="meta"><span class="num">No. 6</span><span class="kind kind-post">Post</span></span>
-    <span class="title">Not every page arrives clean</span>
+    <span class="card-body">
+      <span class="card-meta"><span class="num">No. 6</span><span class="kind">Post</span></span>
+      <span class="title">Not every page arrives clean</span>
+      <span class="proj-name">archive-ocr-engine</span>
+    </span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/a-convincing-drawing-is-not-a-data-point.html">
     <span class="frame"><img src="img/uniforms-thumb.jpg" width="640" height="723" alt="Grid of 35 AI-generated Spanish army uniforms from 1852 to 1943, in six periods" loading="lazy"></span>
-    <span class="meta"><span class="num">No. 5</span><span class="kind kind-article">Article</span></span>
-    <span class="title">A convincing drawing is not a data point</span>
+    <span class="card-body">
+      <span class="card-meta"><span class="num">No. 5</span><span class="kind article">Article</span></span>
+      <span class="title">A convincing drawing is not a data point</span>
+      <span class="proj-name">archive-ocr-engine</span>
+    </span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/text-becomes-a-database.html">
     <span class="frame contain"><img src="img/database-thumb.jpg" width="640" height="571" alt="Two AI-generated images of a Spanish infantry captain of 1861 in full dress, attempts 2 and 8, with their errors marked" loading="lazy"></span>
-    <span class="meta"><span class="num">No. 4</span><span class="kind kind-post">Post</span></span>
-    <span class="title">The text becomes a database</span>
+    <span class="card-body">
+      <span class="card-meta"><span class="num">No. 4</span><span class="kind">Post</span></span>
+      <span class="title">The text becomes a database</span>
+      <span class="proj-name">archive-ocr-engine</span>
+    </span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/the-whole-archive.html">
     <span class="frame"><img src="img/full-run-thumb.jpg" width="640" height="853" alt="Archive shelves: stacks of old bound books above a row of binders labelled by year" loading="lazy"></span>
-    <span class="meta"><span class="num">No. 3</span><span class="kind kind-post">Post</span></span>
-    <span class="title">From the test bench to the whole archive</span>
+    <span class="card-body">
+      <span class="card-meta"><span class="num">No. 3</span><span class="kind">Post</span></span>
+      <span class="title">From the test bench to the whole archive</span>
+      <span class="proj-name">archive-ocr-engine</span>
+    </span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/ocr-not-allowed-to-guess.html">
     <span class="frame"><img src="img/ocr-guess-thumb.jpg" width="640" height="480" alt="One shelf of the archive: bound volumes and binders labelled by year" loading="lazy"></span>
-    <span class="meta"><span class="num">No. 2</span><span class="kind kind-post">Post</span></span>
-    <span class="title">What if an OCR engine is not allowed to guess?</span>
+    <span class="card-body">
+      <span class="card-meta"><span class="num">No. 2</span><span class="kind">Post</span></span>
+      <span class="title">What if an OCR engine is not allowed to guess?</span>
+      <span class="proj-name">archive-ocr-engine</span>
+    </span>
   </a>
 </li>
 <li class="card" data-projects="drone">
   <a href="posts/better-lost-than-wrong.html">
     <span class="frame contain"><img src="img/drone-thumb.jpg" width="640" height="467" alt="Detector alone on the clean exam: recall against false alarms for each YOLO26-s model; cv15, the adopted one, finds 93.3 % of drones at 3.6 false boxes per 100 frames" loading="lazy"></span>
-    <span class="meta"><span class="num">No. 1</span><span class="kind kind-post">Post</span></span>
-    <span class="title">Better lost than wrong</span>
+    <span class="card-body">
+      <span class="card-meta"><span class="num">No. 1</span><span class="kind">Post</span></span>
+      <span class="title">Better lost than wrong</span>
+      <span class="proj-name">drone-escort-detector</span>
+    </span>
   </a>
 </li>
     </ol>
-  </section>
+  </div></section>
 </main>
 <script>
 {
@@ -133,9 +188,9 @@
   chips.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter)));
 }
 </script>
-<footer class="foot">
-  <p>Javier Chaos · <a href="https://github.com/jachaos">GitHub</a> · <a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a> · <a href="feed.xml">RSS</a></p>
-  <p class="small">Text and figures by Javier Chaos unless a caption says otherwise.</p>
-</footer>
+<footer class="foot"><div class="wrap">
+  <div><strong>Javier Chaos</strong><small>Hands-on Tech Lead & Software Architect</small></div>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="feed.xml">RSS</a><a href="https://github.com/jachaos?tab=repositories">All repositories ↗</a></nav>
+</div></footer>
 </body>
 </html>
