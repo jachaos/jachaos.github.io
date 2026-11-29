@@ -20,7 +20,7 @@
 <main class="entry">
   <p class="eyebrow">No. 1 · Post</p>
   <h1>Better lost than wrong</h1>
-  <figure><img src="../img/drone.jpg" alt="Detector alone on the clean exam: recall against false alarms for each YOLO26-s model; cv15, the adopted one, finds 93.3 % of drones at 3.6 false boxes per 100 frames"><figcaption>From the technical report: every model tried, drones found against false boxes. The adopted one is cv15.</figcaption></figure>
+  <figure><img src="../img/drone.jpg" width="1220" height="890" alt="Detector alone on the clean exam: recall against false alarms for each YOLO26-s model; cv15, the adopted one, finds 93.3 % of drones at 3.6 false boxes per 100 frames"><figcaption>From the technical report: every model tried, drones found against false boxes. The adopted one is cv15.</figcaption></figure>
   <div class="body">
 <p>A side project, one small detector, a 1 ms tracker and a rule: better lost than wrong.</p>
 <p>I wanted a quadcopter to find another drone with just its camera and follow it without ever switching to the wrong target. The result: a single-class YOLO26-s detector (9.5 M parameters, trained on ~35,000 images from public datasets plus my own footage), a deliberately dumb template tracker that costs about one millisecond per frame, and a lot of test discipline.</p>
