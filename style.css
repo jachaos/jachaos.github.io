@@ -163,3 +163,22 @@ a { color: inherit; }
   .pager .next, .pager .last { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .card a { transition: none; } .card a:hover { transform: none; } }
+
+/* project covers */
+.pcover { display: block; margin: -22px -22px 6px; border-bottom: 1px solid var(--line); background: #fff; border-radius: 6px 6px 0 0; overflow: hidden; }
+.pcover img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; transition: transform .2s; }
+.pcover:hover img { transform: scale(1.02); }
+.phero-img { margin-top: 28px; width: 100%; max-width: 960px; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(23,28,35,.06); }
+
+/* earlier open source (secondary) */
+.earlier { margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line-strong); }
+.e-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.e-list a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
+.e-list a:hover { border-color: var(--line-strong); }
+.e-name { font: 700 15px var(--mono); }
+.e-list a:hover .e-name { color: var(--accent); }
+.e-line { color: var(--muted); font-size: 15px; line-height: 1.45; }
+.e-meta { margin-top: auto; padding-top: 6px; font: 500 12px var(--mono); color: var(--muted); }
+.e-groups { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.e-groups a { font: 600 13px var(--mono); color: var(--ink); }
+.e-groups a + a { margin-left: 0; }
