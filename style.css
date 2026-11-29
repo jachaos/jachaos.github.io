@@ -182,3 +182,15 @@ a { color: inherit; }
 .e-groups { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 .e-groups a { font: 600 13px var(--mono); color: var(--ink); }
 .e-groups a + a { margin-left: 0; }
+
+/* icon family */
+.proj h3, .pbox h3 { display: flex; align-items: center; gap: 10px; }
+.h-icon { width: 28px; height: 28px; border-radius: 7px; flex: none; box-shadow: 0 2px 6px rgba(23,28,35,.15); }
+.p-title { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.p-title img { width: clamp(52px, 8vw, 72px); height: auto; border-radius: 16px; box-shadow: 0 6px 18px rgba(23,28,35,.18); }
+.pn { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.pn img { width: 18px; height: 18px; border-radius: 4px; }
+.e-list a { flex-direction: row; align-items: flex-start; gap: 14px; }
+.e-icon { width: 48px; height: 48px; border-radius: 11px; flex: none; box-shadow: 0 3px 8px rgba(23,28,35,.15); }
+.e-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pcover { background: transparent; }
