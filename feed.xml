@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Javier Chaos: posts and articles</title>
+  <link>https://jachaos.github.io/</link>
+  <atom:link href="https://jachaos.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Hands-on Tech Lead &amp; Software Architect. Technical write-ups and the projects behind them.</description>
+  <language>en</language>
+  <item>
+    <title>Should we restore the plates with AI?</title>
+    <link>https://jachaos.github.io/posts/should-we-restore-the-plates-with-ai.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/should-we-restore-the-plates-with-ai.html</guid>
+    <description>A late-19th-century Spanish army manual teaches rifle gymnastics to the beat of the regimental band: fifteen minutes a day for a couple of months, with the plates hung in every company &quot;so that the soldiers learn them without a teacher&quot;. The author, a retired colonel, even warns that the figures are numbered out of order by mistake.</description>
+    <enclosure url="https://jachaos.github.io/img/plates.jpg" type="image/jpeg" length="147157"/>
+  </item>
+  <item>
+    <title>On match days, part of the internet goes dark</title>
+    <link>https://jachaos.github.io/posts/match-days.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/match-days.html</guid>
+    <description>There&#x27;s LaLiga football in Spain today, so part of the internet will go dark again. On match days, that used to stop our OCR pipeline.</description>
+    <enclosure url="https://jachaos.github.io/img/match-days.jpg" type="image/jpeg" length="69097"/>
+  </item>
+  <item>
+    <title>Cleaning a scanned page is a recipe</title>
+    <link>https://jachaos.github.io/posts/cleaning-a-page-is-a-recipe.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/cleaning-a-page-is-a-recipe.html</guid>
+    <description>Cleaning a scanned page isn&#x27;t one filter. It&#x27;s a recipe.</description>
+    <enclosure url="https://jachaos.github.io/img/limpiapaginas.jpg" type="image/jpeg" length="265597"/>
+  </item>
+  <item>
+    <title>Not every page arrives clean</title>
+    <link>https://jachaos.github.io/posts/not-every-page-arrives-clean.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/not-every-page-arrives-clean.html</guid>
+    <description>Not every page arrives clean.</description>
+    <enclosure url="https://jachaos.github.io/img/page-clean.jpg" type="image/jpeg" length="193502"/>
+  </item>
+  <item>
+    <title>A convincing drawing is not a data point: rebuilding Spanish army uniforms, 1852–1943</title>
+    <link>https://jachaos.github.io/posts/a-convincing-drawing-is-not-a-data-point.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/a-convincing-drawing-is-not-a-data-point.html</guid>
+    <description>What did a Spanish infantry captain actually wear in 1861? Or a lancer in 1880, or an engineer private in 1909? It sounds like a simple question. It isn&#x27;t.</description>
+    <enclosure url="https://jachaos.github.io/img/uniforms.jpg" type="image/jpeg" length="184105"/>
+  </item>
+  <item>
+    <title>The text becomes a database</title>
+    <link>https://jachaos.github.io/posts/text-becomes-a-database.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/text-becomes-a-database.html</guid>
+    <description>Third update on the archive OCR project. The text is now becoming a database.</description>
+    <enclosure url="https://jachaos.github.io/img/database.jpg" type="image/jpeg" length="132274"/>
+  </item>
+  <item>
+    <title>From the test bench to the whole archive</title>
+    <link>https://jachaos.github.io/posts/the-whole-archive.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/the-whole-archive.html</guid>
+    <description>Update on the OCR engine that is not allowed to guess: it has left the test bench and is now reading the whole archive.</description>
+    <enclosure url="https://jachaos.github.io/img/full-run.jpg" type="image/jpeg" length="316676"/>
+  </item>
+  <item>
+    <title>What if an OCR engine is not allowed to guess?</title>
+    <link>https://jachaos.github.io/posts/ocr-not-allowed-to-guess.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/ocr-not-allowed-to-guess.html</guid>
+    <description>What if an OCR engine is not allowed to guess?</description>
+    <enclosure url="https://jachaos.github.io/img/ocr-guess.jpg" type="image/jpeg" length="189065"/>
+  </item>
+  <item>
+    <title>Better lost than wrong</title>
+    <link>https://jachaos.github.io/posts/better-lost-than-wrong.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/better-lost-than-wrong.html</guid>
+    <description>A side project, one small detector, a 1 ms tracker and a rule: better lost than wrong.</description>
+    <enclosure url="https://jachaos.github.io/img/drone.jpg" type="image/jpeg" length="70850"/>
+  </item>
+</channel>
+</rss>

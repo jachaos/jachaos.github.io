@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Javier Chaos · Posts and articles</title>
-<meta name="description" content="Javier Chaos, Hands-on Tech Lead &amp; Software Architect. Posts and articles.">
+<title>Javier Chaos · Posts, articles and projects</title>
+<meta name="description" content="Javier Chaos, Hands-on Tech Lead &amp; Software Architect. Technical write-ups and the projects behind them.">
+<meta name="author" content="Javier Chaos">
 <link rel="canonical" href="https://jachaos.github.io/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Javier Chaos · Posts and articles">
-<meta property="og:description" content="Javier Chaos, Hands-on Tech Lead &amp; Software Architect. Posts and articles.">
+<link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Javier Chaos">
+<meta property="og:title" content="Javier Chaos · Posts, articles and projects">
+<meta property="og:description" content="Javier Chaos, Hands-on Tech Lead &amp; Software Architect. Technical write-ups and the projects behind them.">
 <meta property="og:url" content="https://jachaos.github.io/">
-<meta property="og:image" content="https://jachaos.github.io/img/plates.jpg">
+<meta property="og:image" content="https://jachaos.github.io/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,95 +24,117 @@
 <header class="top">
   <h1>Javier Chaos</h1>
   <p class="tag">Hands-on Tech Lead & Software Architect</p>
-  <p class="links"><a href="https://github.com/jachaos">GitHub</a><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a></p>
+  <p class="links"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="feed.xml">RSS</a></p>
 </header>
 <main class="wrap">
-  <nav class="chips" aria-label="Filter by project"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="drone">drone-escort-detector</button><button class="chip" data-filter="ocr">archive-ocr-engine</button><button class="chip" data-filter="lp">LimpiaPáginas</button></nav>
-  <ol class="grid">
+  <section class="projects-top" aria-labelledby="h-projects">
+    <h2 id="h-projects">Projects</h2>
+    <ul class="proj-grid">
+<li class="proj">
+  <h3>archive-ocr-engine</h3>
+  <p>An OCR engine for a historical archive that is not allowed to invent text.</p>
+  <ul class="stack"><li>Python</li><li>PaddleOCR</li><li>Local LLMs</li><li>OpenCV</li></ul>
+  <p class="actions"><a class="btn" href="https://github.com/jachaos/archive-ocr-engine">Code on GitHub →</a><a class="btn ghost" href="projects/archive-ocr-engine.html">8 posts →</a></p>
+</li>
+<li class="proj">
+  <h3>LimpiaPáginas</h3>
+  <p>Visual editor to clean scanned pages before OCR. MIT licence.</p>
+  <ul class="stack"><li>Python</li><li>OpenCV</li><li>GPU optional</li></ul>
+  <p class="actions"><a class="btn" href="https://github.com/jachaos/limpiapaginas">Code on GitHub →</a><a class="btn ghost" href="projects/limpiapaginas.html">1 post →</a></p>
+</li>
+<li class="proj">
+  <h3>drone-escort-detector</h3>
+  <p>Detecting and escorting a drone from another drone.</p>
+  <ul class="stack"><li>YOLO</li><li>Tracking</li><li>Edge AI</li></ul>
+  <p class="actions"><a class="btn" href="https://github.com/jachaos/drone-escort-detector">Code on GitHub →</a><a class="btn ghost" href="projects/drone-escort-detector.html">1 post →</a></p>
+</li>
+    </ul>
+    <p class="allrepos"><a href="https://github.com/jachaos?tab=repositories">All repositories on GitHub →</a></p>
+  </section>
+  <section aria-labelledby="h-posts">
+    <h2 id="h-posts">Posts and articles</h2>
+    <nav class="chips" aria-label="Filter by project"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="ocr">archive-ocr-engine</button><button class="chip" data-filter="lp">LimpiaPáginas</button><button class="chip" data-filter="drone">drone-escort-detector</button></nav>
+    <ol class="grid">
 <li class="card" data-projects="ocr">
   <a href="posts/should-we-restore-the-plates-with-ai.html">
-    <span class="frame"><img src="img/plates-thumb.jpg" width="720" height="699" alt="Four plates from a late-19th-century Spanish army manual of rifle gymnastics, each next to an AI redraw in colour" loading="lazy"></span>
+    <span class="frame"><img src="img/plates-thumb.jpg" width="640" height="621" alt="Four plates from a late-19th-century Spanish army manual of rifle gymnastics, each next to an AI redraw in colour" loading="lazy"></span>
     <span class="meta"><span class="num">No. 9</span><span class="kind kind-post">Post</span></span>
     <span class="title">Should we restore the plates with AI?</span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/match-days.html">
-    <span class="frame contain"><img src="img/match-days-thumb.jpg" width="720" height="405" alt="Illustration, before and after: working on a laptop when match-day blocks cut the connection, and working normally through Cloudflare Tunnel and Zero Trust" loading="lazy"></span>
+    <span class="frame contain"><img src="img/match-days-thumb.jpg" width="640" height="360" alt="Illustration, before and after: working on a laptop when match-day blocks cut the connection, and working normally through Cloudflare Tunnel and Zero Trust" loading="lazy"></span>
     <span class="meta"><span class="num">No. 8</span><span class="kind kind-post">Post</span></span>
     <span class="title">On match days, part of the internet goes dark</span>
   </a>
 </li>
 <li class="card" data-projects="lp ocr">
   <a href="posts/cleaning-a-page-is-a-recipe.html">
-    <span class="frame"><img src="img/limpiapaginas-thumb.jpg" width="720" height="838" alt="LimpiaPáginas editor: a page-cleaning recipe as connected boxes, with the text lines found by the neural detector in green" loading="lazy"></span>
+    <span class="frame"><img src="img/limpiapaginas-thumb.jpg" width="640" height="745" alt="LimpiaPáginas editor: a page-cleaning recipe as connected boxes, with the text lines found by the neural detector in green" loading="lazy"></span>
     <span class="meta"><span class="num">No. 7</span><span class="kind kind-post">Post</span></span>
     <span class="title">Cleaning a scanned page is a recipe</span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/not-every-page-arrives-clean.html">
-    <span class="frame"><img src="img/page-clean-thumb.jpg" width="720" height="840" alt="Page 96 of an 1851 book before and after cleaning, with a zoom on the mirrored show-through" loading="lazy"></span>
+    <span class="frame"><img src="img/page-clean-thumb.jpg" width="640" height="747" alt="Page 96 of an 1851 book before and after cleaning, with a zoom on the mirrored show-through" loading="lazy"></span>
     <span class="meta"><span class="num">No. 6</span><span class="kind kind-post">Post</span></span>
     <span class="title">Not every page arrives clean</span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/a-convincing-drawing-is-not-a-data-point.html">
-    <span class="frame"><img src="img/uniforms-thumb.jpg" width="720" height="813" alt="Grid of 35 AI-generated Spanish army uniforms from 1852 to 1943, in six periods" loading="lazy"></span>
+    <span class="frame"><img src="img/uniforms-thumb.jpg" width="640" height="723" alt="Grid of 35 AI-generated Spanish army uniforms from 1852 to 1943, in six periods" loading="lazy"></span>
     <span class="meta"><span class="num">No. 5</span><span class="kind kind-article">Article</span></span>
     <span class="title">A convincing drawing is not a data point</span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/text-becomes-a-database.html">
-    <span class="frame contain"><img src="img/database-thumb.jpg" width="720" height="643" alt="Two AI-generated images of a Spanish infantry captain of 1861 in full dress, attempts 2 and 8, with their errors marked" loading="lazy"></span>
+    <span class="frame contain"><img src="img/database-thumb.jpg" width="640" height="571" alt="Two AI-generated images of a Spanish infantry captain of 1861 in full dress, attempts 2 and 8, with their errors marked" loading="lazy"></span>
     <span class="meta"><span class="num">No. 4</span><span class="kind kind-post">Post</span></span>
     <span class="title">The text becomes a database</span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/the-whole-archive.html">
-    <span class="frame"><img src="img/full-run-thumb.jpg" width="720" height="960" alt="Archive shelves: stacks of old bound books above a row of binders labelled by year" loading="lazy"></span>
+    <span class="frame"><img src="img/full-run-thumb.jpg" width="640" height="853" alt="Archive shelves: stacks of old bound books above a row of binders labelled by year" loading="lazy"></span>
     <span class="meta"><span class="num">No. 3</span><span class="kind kind-post">Post</span></span>
     <span class="title">From the test bench to the whole archive</span>
   </a>
 </li>
 <li class="card" data-projects="ocr">
   <a href="posts/ocr-not-allowed-to-guess.html">
-    <span class="frame"><img src="img/ocr-guess-thumb.jpg" width="720" height="540" alt="One shelf of the archive: bound volumes and binders labelled by year" loading="lazy"></span>
+    <span class="frame"><img src="img/ocr-guess-thumb.jpg" width="640" height="480" alt="One shelf of the archive: bound volumes and binders labelled by year" loading="lazy"></span>
     <span class="meta"><span class="num">No. 2</span><span class="kind kind-post">Post</span></span>
     <span class="title">What if an OCR engine is not allowed to guess?</span>
   </a>
 </li>
 <li class="card" data-projects="drone">
   <a href="posts/better-lost-than-wrong.html">
-    <span class="frame contain"><img src="img/drone-thumb.jpg" width="720" height="525" alt="Detector alone on the clean exam: recall against false alarms for each YOLO26-s model; cv15, the adopted one, finds 93.3 % of drones at 3.6 false boxes per 100 frames" loading="lazy"></span>
+    <span class="frame contain"><img src="img/drone-thumb.jpg" width="640" height="467" alt="Detector alone on the clean exam: recall against false alarms for each YOLO26-s model; cv15, the adopted one, finds 93.3 % of drones at 3.6 false boxes per 100 frames" loading="lazy"></span>
     <span class="meta"><span class="num">No. 1</span><span class="kind kind-post">Post</span></span>
     <span class="title">Better lost than wrong</span>
   </a>
 </li>
-  </ol>
-  <section class="projects">
-    <h2>The projects</h2>
-    <ul><li><a href="https://github.com/jachaos/drone-escort-detector"><strong>drone-escort-detector</strong></a><span>Detecting and escorting a drone from another drone</span></li>
-<li><a href="https://github.com/jachaos/archive-ocr-engine"><strong>archive-ocr-engine</strong></a><span>An OCR engine for a historical archive that is not allowed to invent text</span></li>
-<li><a href="https://github.com/jachaos/limpiapaginas"><strong>LimpiaPáginas</strong></a><span>Visual editor to clean scanned pages before OCR (MIT)</span></li></ul>
+    </ol>
   </section>
 </main>
 <script>
-document.querySelectorAll('.chip').forEach(function (b) {
-  b.addEventListener('click', function () {
-    document.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
-    var f = b.dataset.filter;
-    document.querySelectorAll('.card').forEach(function (card) {
-      card.hidden = f !== 'all' && card.dataset.projects.split(' ').indexOf(f) < 0;
+{
+  const chips = document.querySelectorAll('.chip');
+  const apply = (f) => {
+    chips.forEach(c => c.classList.toggle('on', c.dataset.filter === f));
+    document.querySelectorAll('.card').forEach(card => {
+      card.hidden = f !== 'all' && !card.dataset.projects.split(' ').includes(f);
     });
-  });
-});
+  };
+  chips.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter)));
+}
 </script>
 <footer class="foot">
-  <p>Javier Chaos · <a href="https://github.com/jachaos">GitHub</a> · <a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a></p>
+  <p>Javier Chaos · <a href="https://github.com/jachaos">GitHub</a> · <a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a> · <a href="feed.xml">RSS</a></p>
   <p class="small">Text and figures by Javier Chaos unless a caption says otherwise.</p>
 </footer>
 </body>
