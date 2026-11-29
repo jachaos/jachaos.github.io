@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On match days, part of the internet goes dark · Javier Chaos</title>
+<meta name="description" content="There&#x27;s LaLiga football in Spain today, so part of the internet will go dark again. On match days, that used to stop our OCR pipeline.">
+<link rel="canonical" href="https://jachaos.github.io/posts/match-days.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="On match days, part of the internet goes dark · Javier Chaos">
+<meta property="og:description" content="There&#x27;s LaLiga football in Spain today, so part of the internet will go dark again. On match days, that used to stop our OCR pipeline.">
+<meta property="og:url" content="https://jachaos.github.io/posts/match-days.html">
+<meta property="og:image" content="https://jachaos.github.io/img/match-days.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="bar"><a href="../index.html">Javier Chaos</a><span>No. 8 of 9</span></header>
+<main class="entry">
+  <p class="eyebrow">No. 8 · Post</p>
+  <h1>On match days, part of the internet goes dark</h1>
+  <figure><img src="../img/match-days.jpg" alt="Illustration, before and after: working on a laptop when match-day blocks cut the connection, and working normally through Cloudflare Tunnel and Zero Trust"></figure>
+  <div class="body">
+<p>There's LaLiga football in Spain today, so part of the internet will go dark again. On match days, that used to stop our OCR pipeline.</p>
+<p>To fight illegal streams, Spanish ISPs block IP addresses in real time while matches are on, under a court order. Many of those addresses are shared by CDNs such as Cloudflare, so thousands of legitimate services go down with them. According to OONI, 7,441 addresses from 36 providers were blocked in the first half of 2026 alone.</p>
+<p>Our setup is distributed: two machines on one network in one location, and me working on a laptop from somewhere else. On match days the blocks hit everything in between:</p>
+<ul>
+<li>the processes calling services they depend on,</li>
+<li>the communication between the machines and with my laptop,</li>
+<li>long OCR runs, which stopped or failed halfway and had to be resumed.</li>
+</ul>
+<p>The fix: Cloudflare Tunnels and Cloudflare Zero Trust.</p>
+<ul>
+<li>Each machine opens its own outbound tunnel to Cloudflare. Nothing has to be opened on the router.</li>
+<li>The laptop and the machines reach the services they need through Zero Trust, not through public addresses.</li>
+<li>Access to each service goes through Zero Trust, which adds a security layer to the machines and to the connections between them.</li>
+</ul>
+<p>Since then the match-day blocks haven't stopped us. I can work from anywhere with the laptop while the other machines are somewhere else, as long as there's internet. And now, even when there's football.</p>
+  </div>
+  <p class="source"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531990585272868864/">See the post on LinkedIn →</a></p>
+  <aside class="projects">
+    <h2>Project</h2>
+    <ul><li><a href="https://github.com/jachaos/archive-ocr-engine"><strong>archive-ocr-engine</strong><span>An OCR engine for a historical archive that is not allowed to invent text</span></a></li></ul>
+  </aside>
+  <nav class="pager"><a class="prev" href="cleaning-a-page-is-a-recipe.html"><span>← Older · No. 7</span>Cleaning a scanned page is a recipe</a><a class="next" href="should-we-restore-the-plates-with-ai.html"><span>Newer · No. 9 →</span>Should we restore the plates with AI?</a></nav>
+</main>
+<footer class="foot">
+  <p>Javier Chaos · <a href="https://github.com/jachaos">GitHub</a> · <a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a></p>
+  <p class="small">Text and figures by Javier Chaos unless a caption says otherwise.</p>
+</footer>
+</body>
+</html>

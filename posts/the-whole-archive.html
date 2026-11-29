@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the test bench to the whole archive · Javier Chaos</title>
+<meta name="description" content="Update on the OCR engine that is not allowed to guess: it has left the test bench and is now reading the whole archive.">
+<link rel="canonical" href="https://jachaos.github.io/posts/the-whole-archive.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From the test bench to the whole archive · Javier Chaos">
+<meta property="og:description" content="Update on the OCR engine that is not allowed to guess: it has left the test bench and is now reading the whole archive.">
+<meta property="og:url" content="https://jachaos.github.io/posts/the-whole-archive.html">
+<meta property="og:image" content="https://jachaos.github.io/img/full-run.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="bar"><a href="../index.html">Javier Chaos</a><span>No. 3 of 9</span></header>
+<main class="entry">
+  <p class="eyebrow">No. 3 · Post</p>
+  <h1>From the test bench to the whole archive</h1>
+  <figure><img src="../img/full-run.jpg" alt="Archive shelves: stacks of old bound books above a row of binders labelled by year"></figure>
+  <div class="body">
+<p>Update on the OCR engine that is not allowed to guess: it has left the test bench and is now reading the whole archive.</p>
+<p>Where it stands:</p>
+<ul>
+<li>459 of 1,794 scanned books read: 29,079 pages, about 11 % of the total.</li>
+<li>536,558 text records, each one traceable to the engine and the run that produced it.</li>
+<li>985 photographs analysed, with 9,510 elements located.</li>
+</ul>
+<p>Three things I did not expect:</p>
+<ol>
+<li>The "easy" documents were not easy. About 95 % of the PDFs that came with a text layer were scans with a bad OCR underneath. Only 58 were real digital text; 1,326 went back to the OCR queue.</li>
+<li>A shorter timeout made things worse. Cutting it from 60 to 30 minutes failed more books; raising it to 90 fixed it. Dense books need the time.</li>
+<li>The data is in the boring books. Army lists, page after page of names and ranks, are 72 % of all records.</li>
+</ol>
+<p>And one test that went badly: sending 10 % of the text to a cloud model produced 14,802 errors, because I sent too many requests at once. It now has a concurrency limit and a failsafe that stops and warns instead of retrying blindly.</p>
+<p>About 227,000 pages to go.</p>
+<p>Numbers, what worked and what did not: <a href="https://github.com/jachaos/archive-ocr-engine">jachaos/archive-ocr-engine</a></p>
+  </div>
+  <p class="source"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7528020047043178496/">See the post on LinkedIn →</a></p>
+  <aside class="projects">
+    <h2>Project</h2>
+    <ul><li><a href="https://github.com/jachaos/archive-ocr-engine"><strong>archive-ocr-engine</strong><span>An OCR engine for a historical archive that is not allowed to invent text</span></a></li></ul>
+  </aside>
+  <nav class="pager"><a class="prev" href="ocr-not-allowed-to-guess.html"><span>← Older · No. 2</span>What if an OCR engine is not allowed to guess?</a><a class="next" href="text-becomes-a-database.html"><span>Newer · No. 4 →</span>The text becomes a database</a></nav>
+</main>
+<footer class="foot">
+  <p>Javier Chaos · <a href="https://github.com/jachaos">GitHub</a> · <a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a></p>
+  <p class="small">Text and figures by Javier Chaos unless a caption says otherwise.</p>
+</footer>
+</body>
+</html>

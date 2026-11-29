@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better lost than wrong · Javier Chaos</title>
+<meta name="description" content="A side project, one small detector, a 1 ms tracker and a rule: better lost than wrong.">
+<link rel="canonical" href="https://jachaos.github.io/posts/better-lost-than-wrong.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Better lost than wrong · Javier Chaos">
+<meta property="og:description" content="A side project, one small detector, a 1 ms tracker and a rule: better lost than wrong.">
+<meta property="og:url" content="https://jachaos.github.io/posts/better-lost-than-wrong.html">
+<meta property="og:image" content="https://jachaos.github.io/img/drone.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="bar"><a href="../index.html">Javier Chaos</a><span>No. 1 of 9</span></header>
+<main class="entry">
+  <p class="eyebrow">No. 1 · Post</p>
+  <h1>Better lost than wrong</h1>
+  <figure><img src="../img/drone.jpg" alt="Detector alone on the clean exam: recall against false alarms for each YOLO26-s model; cv15, the adopted one, finds 93.3 % of drones at 3.6 false boxes per 100 frames"><figcaption>From the technical report: every model tried, drones found against false boxes. The adopted one is cv15.</figcaption></figure>
+  <div class="body">
+<p>A side project, one small detector, a 1 ms tracker and a rule: better lost than wrong.</p>
+<p>I wanted a quadcopter to find another drone with just its camera and follow it without ever switching to the wrong target. The result: a single-class YOLO26-s detector (9.5 M parameters, trained on ~35,000 images from public datasets plus my own footage), a deliberately dumb template tracker that costs about one millisecond per frame, and a lot of test discipline.</p>
+<p>On hand-reviewed test videos never used for training: 93.3 % of drones seen, 3.6 false boxes per 100 frames, ~4 ms per frame on a desktop GPU, and zero wrong-target switches inside the escort loop.</p>
+<p>The part I am most proud of is the list of fourteen things that did NOT work, each with the number that killed it. Two lessons: variety beats volume in training data, and extra epochs buy precision, not recall; in a tracking loop, precision is what keeps you from jumping to the wrong drone.</p>
+<p>Full 27-page technical report (evaluation protocol, model history, tracker comparison, open problems) on GitHub: <a href="https://github.com/jachaos/drone-escort-detector">jachaos/drone-escort-detector</a></p>
+<p>Questions and disagreements welcome.</p>
+  </div>
+  <p class="source"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7525932731864891392/">See the post on LinkedIn →</a></p>
+  <aside class="projects">
+    <h2>Project</h2>
+    <ul><li><a href="https://github.com/jachaos/drone-escort-detector"><strong>drone-escort-detector</strong><span>Detecting and escorting a drone from another drone</span></a></li></ul>
+  </aside>
+  <nav class="pager"><span></span><a class="next" href="ocr-not-allowed-to-guess.html"><span>Newer · No. 2 →</span>What if an OCR engine is not allowed to guess?</a></nav>
+</main>
+<footer class="foot">
+  <p>Javier Chaos · <a href="https://github.com/jachaos">GitHub</a> · <a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a></p>
+  <p class="small">Text and figures by Javier Chaos unless a caption says otherwise.</p>
+</footer>
+</body>
+</html>

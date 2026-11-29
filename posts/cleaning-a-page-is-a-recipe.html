@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning a scanned page is a recipe · Javier Chaos</title>
+<meta name="description" content="Cleaning a scanned page isn&#x27;t one filter. It&#x27;s a recipe.">
+<link rel="canonical" href="https://jachaos.github.io/posts/cleaning-a-page-is-a-recipe.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cleaning a scanned page is a recipe · Javier Chaos">
+<meta property="og:description" content="Cleaning a scanned page isn&#x27;t one filter. It&#x27;s a recipe.">
+<meta property="og:url" content="https://jachaos.github.io/posts/cleaning-a-page-is-a-recipe.html">
+<meta property="og:image" content="https://jachaos.github.io/img/limpiapaginas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="bar"><a href="../index.html">Javier Chaos</a><span>No. 7 of 9</span></header>
+<main class="entry">
+  <p class="eyebrow">No. 7 · Post</p>
+  <h1>Cleaning a scanned page is a recipe</h1>
+  <figure><img src="../img/limpiapaginas.jpg" alt="LimpiaPáginas editor: a page-cleaning recipe as connected boxes, with the text lines found by the neural detector in green"><figcaption>LimpiaPáginas: the recipe as connected boxes, and the text lines found by the neural detector in green.</figcaption></figure>
+  <div class="body">
+<p>Cleaning a scanned page isn't one filter. It's a recipe.</p>
+<p>Straighten it, remove the frame, flatten the paper, remove what shows through from the back, remove the specks. And every collection needs different values. Tuning that in code, run after run, is slow and blind.</p>
+<p>So I built LimpiaPáginas ("page cleaner"): a visual editor where the cleaning recipe is a diagram of boxes.</p>
+<p>How a recipe is designed:</p>
+<ul>
+<li>Each step is a box. 36 processes: geometry, paper, noise, contrast, binarisation, text detection.</li>
+<li>Every box shows its own result, live. Change a value and the page updates.</li>
+<li>Several steps also show exactly what they removed. That's how you check a step isn't taking text with it.</li>
+<li>Switch a box off to see the page without it, or swap two steps without rewiring.</li>
+<li>In the end what matters is the text: two detectors, classic and neural, check the cleaned page. On the page in the image the neural one finds 242 lines.</li>
+</ul>
+<p>How it's computed:</p>
+<ul>
+<li>Python + OpenCV, local, used from the browser. Pages never leave the computer.</li>
+<li>Each box's result is kept, so work isn't repeated.</li>
+<li>GPU when there is one, with fallback to CPU. Black and white on a large page: 341 ms on CPU, 31 ms on GPU.</li>
+<li>A recipe that works on a few pages runs on a whole folder, with a CSV of one row per page (angle, frame lines removed, letters counted, text or not) and a copy of the recipe used.</li>
+</ul>
+<p>How a step is accepted: count the letters on every test page before and after adding it. The frame step: 71,098 before, 71,101 after. Nothing lost.</p>
+<p>What it can't do on its own: it works page by page. Matching neighbouring pages and the mirror test from my <a href="not-every-page-arrives-clean.html">last post</a> need the whole document, so they run in the pipeline.</p>
+<p>Built with AI agents: I define and review, they write the code.</p>
+<p>Try it yourself: <a href="https://github.com/jachaos/limpiapaginas">jachaos/limpiapaginas</a> (MIT licence, Windows or Linux, GPU optional, sample pages included).
+The OCR project behind it: <a href="https://github.com/jachaos/archive-ocr-engine">jachaos/archive-ocr-engine</a></p>
+  </div>
+  <p class="source"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531628712887296001/">See the post on LinkedIn →</a></p>
+  <aside class="projects">
+    <h2>Project</h2>
+    <ul><li><a href="https://github.com/jachaos/limpiapaginas"><strong>LimpiaPáginas</strong><span>Visual editor to clean scanned pages before OCR (MIT)</span></a></li>
+<li><a href="https://github.com/jachaos/archive-ocr-engine"><strong>archive-ocr-engine</strong><span>An OCR engine for a historical archive that is not allowed to invent text</span></a></li></ul>
+  </aside>
+  <nav class="pager"><a class="prev" href="not-every-page-arrives-clean.html"><span>← Older · No. 6</span>Not every page arrives clean</a><a class="next" href="match-days.html"><span>Newer · No. 8 →</span>On match days, part of the internet goes dark</a></nav>
+</main>
+<footer class="foot">
+  <p>Javier Chaos · <a href="https://github.com/jachaos">GitHub</a> · <a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a></p>
+  <p class="small">Text and figures by Javier Chaos unless a caption says otherwise.</p>
+</footer>
+</body>
+</html>
