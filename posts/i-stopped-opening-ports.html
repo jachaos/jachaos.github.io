@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I stopped opening ports. Here&#x27;s the setup I use instead · Javier Chaos</title>
+<meta name="description" content="My OCR pipeline runs across several machines that call each other&#x27;s services all day: one cleans pages, another reads them, another serves models. I work on it from a laptop wherever I am, and I…">
+<meta name="author" content="Javier Chaos">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jachaos.github.io/posts/i-stopped-opening-ports.html">
+<link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javier Chaos">
+<meta property="og:title" content="I stopped opening ports. Here&#x27;s the setup I use instead · Javier Chaos">
+<meta property="og:description" content="My OCR pipeline runs across several machines that call each other&#x27;s services all day: one cleans pages, another reads them, another serves models. I work on it from a laptop wherever I am, and I…">
+<meta property="og:url" content="https://jachaos.github.io/posts/i-stopped-opening-ports.html">
+<meta property="og:image" content="https://jachaos.github.io/og/i-stopped-opening-ports.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=b4142a8d">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html">Javier Chaos</a>
+  <nav class="topnav" aria-label="Site">
+    <a class="opt" href="../index.html#projects">Projects</a>
+    <a class="opt" href="../index.html#posts">Posts &amp; articles</a>
+    <a class="hot" href="https://github.com/jachaos">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<section class="entry-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#posts">Posts and articles</a> / No. 11</p>
+  <p class="label"><b>No. 11</b> · Article</p>
+  <h1>I stopped opening ports. Here&#x27;s the setup I use instead</h1>
+</div></section>
+<main class="entry">
+  <figure><img src="../img/cloudflare.jpg" width="1200" height="675" alt="Cover: I stopped opening ports. Cloudflare Tunnel + Zero Trust, step by step, with a diagram of requests coming in through Cloudflare while the machines only dial out"></figure>
+  <div class="body">
+<h2>The problem</h2>
+<p>My OCR pipeline runs across several machines that call each other's services all day: one cleans pages, another reads them, another serves models. I work on it from a laptop wherever I am, and I wanted to reach everything securely without exposing services to the internet or running a VPN server.</p>
+<p>On LaLiga match days, the IP blocks ordered by the courts also hit addresses that legitimate sites share, and my runs stopped or failed halfway. The fix I landed on was Cloudflare Tunnel, with Cloudflare's Zero Trust tools in front of it.</p>
+<p>This is not a guide to getting around the blocks. It is how I connect my own machines without opening ports or running a VPN server, plus what I would add if I started again today, and I mark which is which. In my case it also kept the pipeline running on match days, but I would not promise that for every network.</p>
+<h2>Tunnel vs VPN: what actually changes</h2>
+<p>Many VPN setups put your laptop inside the office network: once connected, you can reach most of it, and someone runs the VPN server with a port open for it.</p>
+<p>A Cloudflare Tunnel turns that around. A small program, <code>cloudflared</code>, runs next to each service and opens outbound connections to Cloudflare. Nothing listens on the internet, so the router needs no open ports and the machine needs no public IP. You reach the service by a hostname, and Cloudflare carries the traffic down the tunnel.</p>
+<p>The Zero Trust part decides who gets through. Instead of trusting anyone inside the network, each request is checked against a rule: this email address, this company login, or this machine's token. Access is per service, not to the whole network.</p>
+<p><img alt="Diagram: a laptop and another machine call a hostname through Cloudflare, where Access checks each request by email, login or token; the workstation and GPU server only dial out with cloudflared, with no open ports" src="../img/cf-diagram.jpg" /></p>
+<p>The arrows from the machines point outward: they open the tunnel, so the router never accepts a connection from outside.</p>
+<p><strong>What I run today.</strong> Each machine has its own tunnel. The workstation publishes the archive viewer and a model server, the GPU server publishes the OCR orchestrator, and a second GPU box publishes another model server. Each service checks its own token or login; there is no Cloudflare Access policy in front of them yet.</p>
+<h2>Step by step</h2>
+<p>You need a Cloudflare account, a domain whose DNS Cloudflare manages, and a Zero Trust organisation on the Free plan. The example publishes a web app on port 5183 as <code>viewer.example.com</code>. Steps 1, 3 and 5 are what I run; steps 2 and 4 are what I would add today, following Cloudflare's documentation.</p>
+<h3>1. Create the tunnel</h3>
+<p>In <strong>Networking &gt; Tunnels</strong>, create one tunnel per machine. The dashboard gives you an install command with a token: run it on the machine as administrator or with <code>sudo</code>, and <code>cloudflared</code> installs as a service that starts with the machine. That token is the tunnel's key, so treat it like a password.</p>
+<h3>2. Put a lock on the door first (what I'd add)</h3>
+<p>Cloudflare recommends creating the Access policy before publishing the hostname, so the application is protected from the moment it becomes reachable. In <strong>Access controls &gt; Applications</strong>, create a self-hosted application for <code>viewer.example.com</code> with an <strong>Allow</strong> policy that includes your email address. People sign in with a one-time code sent by email, or with Google or Microsoft if you connect them.</p>
+<h3>3. Publish the service</h3>
+<p>In the tunnel's <strong>Routes</strong> tab, add a <strong>Published application</strong>: <code>viewer.example.com</code> pointing to <code>http://localhost:5183</code>. Open it from your phone on mobile data: you should see Cloudflare's sign-in page first, then your app.</p>
+<p>My own tunnels are locally managed: a config file instead of the dashboard. Anonymised, it looks like this. The last rule refuses anything not listed above it:</p>
+<pre><code>tunnel: &lt;tunnel-id&gt;
+credentials-file: C:\Users\&lt;user&gt;\.cloudflared\&lt;tunnel-id&gt;.json
+ingress:
+  - hostname: viewer.example.com
+    service: http://localhost:5183
+  - hostname: models.example.com
+    service: http://localhost:11435
+  - service: http_status:404
+</code></pre>
+<h3>4. Let machines talk to each other: service tokens (what I'd add)</h3>
+<p>A script can't type an email code. For machine-to-machine calls, Cloudflare Access can authenticate requests with service tokens. Create one per caller under <strong>Service credentials &gt; Service Tokens</strong>, copy the Client Secret (Cloudflare shows it only once), and add a policy with the action <strong>Service Auth</strong> that includes it. The caller sends two headers:</p>
+<pre><code>curl -H &quot;CF-Access-Client-Id: &lt;client-id&gt;&quot; \
+     -H &quot;CF-Access-Client-Secret: &lt;client-secret&gt;&quot; \
+     https://viewer.example.com/api/status
+</code></pre>
+<h3>5. Watch out for long requests</h3>
+<p>Cloudflare closes a request whose response doesn't start within 125 seconds, with error 524. A model reading a hard page can take longer. Stream the response, so bytes keep flowing, or return a job id and poll for the result. My model servers sit behind a small proxy that always streams for this reason.</p>
+<h3>6. Check it</h3>
+<ul>
+<li>From outside, without signing in, the hostname should show Cloudflare's sign-in page, never your app.</li>
+<li><code>curl</code> without a valid Access session or service token should be refused; with the token, it gets your app.</li>
+<li>The dashboard shows each tunnel as healthy.</li>
+<li>Your router has no port forwarding rules for any of this.</li>
+</ul>
+<h2>Security notes</h2>
+<ul>
+<li>One service token per calling machine, so you can revoke one without touching the rest.</li>
+<li>Least privilege: each token is allowed only on the applications that caller needs.</li>
+<li>Give tokens an expiry, rotate them, and revoke a token at once if its machine is compromised.</li>
+<li>Access decides who the caller is. Your application still decides what that caller may do.</li>
+<li>For sensitive services, also check the Access token on the origin side: <code>cloudflared</code> can do it, or your app can validate the token itself. Then the origin knows each request really passed through Access, and a missing or broken policy does not leave the service open.</li>
+</ul>
+<h2>What it costs</h2>
+<p>For a small team it costs nothing: the Free plan covers up to 50 users, with tunnels, Access and the client included (<a href="https://www.cloudflare.com/plans/zero-trust-services/">Cloudflare plans</a>).</p>
+<ul>
+<li><strong>Free:</strong> $0, up to 50 users, activity logs kept up to 24 hours.</li>
+<li><strong>Pay-as-you-go:</strong> $7 per user per month, no user limit, logs kept up to 30 days.</li>
+<li><strong>Contract:</strong> custom price, no user limit, logs kept up to 6 months.</li>
+</ul>
+<p>One thing to know before you start: activating Zero Trust, even on the Free plan, asks you to accept its terms and to have a payment card on file.</p>
+<p>For one person and a few machines, the user limit is not the constraint; the trade-offs in the next section are.</p>
+<h2>Where it fits, and where it doesn't</h2>
+<p>For publishing web apps and APIs without opening ports, it is still my default choice today. For other jobs, something else fits better.</p>
+<p><img alt="Table comparing Cloudflare Tunnel + Access, Tailscale, self-hosted WireGuard and a classic VPN server: open ports, who decides access, where traffic goes, free tier, browser access and what each is best at" src="../img/cf-compare.jpg" /></p>
+<p>When I would not use it:</p>
+<ul>
+<li>When a third party must not see your traffic in clear. For web apps, Cloudflare terminates TLS at its edge.</li>
+<li>For large, steady transfers between machines on the same network: keep those local.</li>
+<li>When everything you need is SSH between your own devices. Tailscale or WireGuard is simpler.</li>
+<li>When an outage at one provider would stop you, or moving away would hurt. With this setup, a Cloudflare incident is your incident, and your access rules live in Cloudflare.</li>
+<li>When you can't afford harder debugging. Requests pass through Cloudflare before they reach your app, so troubleshooting sometimes spans two systems.</li>
+</ul>
+<h2>What changed for me</h2>
+<p>The real change was thinking in services instead of networks. Each service has one hostname and its own access rules, instead of everyone on the network seeing everything. My router has no open ports, and I work from the laptop the same way wherever I am.</p>
+<p>If you run something similar with Tailscale or plain WireGuard, I'd like to hear what made you choose it.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/">Cloudflare Tunnel overview</a></li>
+<li><a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/">Create a remotely-managed tunnel</a></li>
+<li><a href="https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/">Self-hosted public application in Access</a></li>
+<li><a href="https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/">Service tokens</a></li>
+<li><a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/connect-cidr/">Connect a private network</a></li>
+<li><a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/">Error 524 and the 125-second timeout</a></li>
+<li><a href="https://www.cloudflare.com/plans/zero-trust-services/">Cloudflare Zero Trust plans</a></li>
+<li><a href="https://tailscale.com/kb/1154/free-plans">Tailscale free plans</a>, <a href="https://tailscale.com/kb/1223/funnel">Tailscale Funnel</a></li>
+</ul>
+  </div>
+  <div class="after">
+    <a class="source" href="https://www.linkedin.com/pulse/i-stopped-opening-ports-heres-setup-use-instead-javier-chaos-hheoe/">Originally published on LinkedIn as an article ↗</a>
+    <ul class="pbox"><li><p class="label">Project</p><h3><img class="h-icon" src="../covers/icons/archive-ocr-engine.png" width="28" height="28" alt="">archive-ocr-engine</h3><p>An OCR engine for a historical archive that is not allowed to invent text.</p>
+      <div class="actions"><a class="btn" href="https://github.com/jachaos/archive-ocr-engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="../projects/archive-ocr-engine.html">All 10 posts →</a></div></li></ul>
+    <nav class="pager" aria-label="More posts"><a class="prev" href="the-best-dictionary-is-the-book-itself.html"><b>← Older · No. 10</b><span>The best dictionary for reading an 1845 book is the book itself</span></a><span class="last">The latest one, for now.</span></nav>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><strong>Javier Chaos</strong><small>Hands-on Tech Lead & Software Architect</small></div>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="../feed.xml">RSS</a><a href="https://github.com/jachaos?tab=repositories">All repositories ↗</a></nav>
+</div></footer>
+</body>
+</html>

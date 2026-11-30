@@ -7,6 +7,13 @@
   <description>Hands-on Tech Lead &amp; Software Architect. Technical write-ups and the projects behind them.</description>
   <language>en</language>
   <item>
+    <title>I stopped opening ports. Here&#x27;s the setup I use instead</title>
+    <link>https://jachaos.github.io/posts/i-stopped-opening-ports.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/i-stopped-opening-ports.html</guid>
+    <description>My OCR pipeline runs across several machines that call each other&#x27;s services all day: one cleans pages, another reads them, another serves models. I work on it from a laptop wherever I am, and I wanted to reach everything securely without exposing services to the internet or running a VPN server.</description>
+    <enclosure url="https://jachaos.github.io/img/cloudflare.jpg" type="image/jpeg" length="53258"/>
+  </item>
+  <item>
     <title>The best dictionary for reading an 1845 book is the book itself</title>
     <link>https://jachaos.github.io/posts/the-best-dictionary-is-the-book-itself.html</link>
     <guid isPermaLink="true">https://jachaos.github.io/posts/the-best-dictionary-is-the-book-itself.html</guid>
