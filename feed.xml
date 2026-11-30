@@ -7,6 +7,13 @@
   <description>Hands-on Tech Lead &amp; Software Architect. Technical write-ups and the projects behind them.</description>
   <language>en</language>
   <item>
+    <title>The best dictionary for reading an 1845 book is the book itself</title>
+    <link>https://jachaos.github.io/posts/the-best-dictionary-is-the-book-itself.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/the-best-dictionary-is-the-book-itself.html</guid>
+    <description>After cleaning and OCR, some words are still in doubt: the readers disagree and no rule decides. Until now they stayed as [illegible]. In the version I&#x27;m testing, each gap is resolved with what the same book has already read well:</description>
+    <enclosure url="https://jachaos.github.io/img/book-dictionary.jpg" type="image/jpeg" length="102932"/>
+  </item>
+  <item>
     <title>Should we restore the plates with AI?</title>
     <link>https://jachaos.github.io/posts/should-we-restore-the-plates-with-ai.html</link>
     <guid isPermaLink="true">https://jachaos.github.io/posts/should-we-restore-the-plates-with-ai.html</guid>

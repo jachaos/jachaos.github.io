@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The best dictionary for reading an 1845 book is the book itself · Javier Chaos</title>
+<meta name="description" content="After cleaning and OCR, some words are still in doubt: the readers disagree and no rule decides. Until now they stayed as [illegible]. In the version I&#x27;m testing, each gap is resolved with what the…">
+<meta name="author" content="Javier Chaos">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jachaos.github.io/posts/the-best-dictionary-is-the-book-itself.html">
+<link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javier Chaos">
+<meta property="og:title" content="The best dictionary for reading an 1845 book is the book itself · Javier Chaos">
+<meta property="og:description" content="After cleaning and OCR, some words are still in doubt: the readers disagree and no rule decides. Until now they stayed as [illegible]. In the version I&#x27;m testing, each gap is resolved with what the…">
+<meta property="og:url" content="https://jachaos.github.io/posts/the-best-dictionary-is-the-book-itself.html">
+<meta property="og:image" content="https://jachaos.github.io/og/the-best-dictionary-is-the-book-itself.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=f359f593">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html">Javier Chaos</a>
+  <nav class="topnav" aria-label="Site">
+    <a class="opt" href="../index.html#projects">Projects</a>
+    <a class="opt" href="../index.html#posts">Posts &amp; articles</a>
+    <a class="hot" href="https://github.com/jachaos">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<section class="entry-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#posts">Posts and articles</a> / No. 10</p>
+  <p class="label"><b>No. 10</b> · Post</p>
+  <h1>The best dictionary for reading an 1845 book is the book itself</h1>
+</div></section>
+<main class="entry">
+  <figure><img src="../img/book-dictionary.jpg" width="1200" height="750" alt="The printed number 1833 from an 1845 book. Five OCR readers read a 5; each ink blob compared with the book&#x27;s own digits gives 1, 8, 3, 3, and the same word appears three more times elsewhere in the book. Results: word gaps 63 to 30, 33 of 6,005 lines change, character errors 0.55% to 0.24%, four books, 67 pages"><figcaption><b>Fig.</b>Resolving a doubtful number with the book&#x27;s own digits and words. Test version, not in production yet.</figcaption></figure>
+  <div class="body">
+<p>After cleaning and OCR, some words are still in doubt: the readers disagree and no rule decides. Until now they stayed as [illegible]. In the version I'm testing, each gap is resolved with what the same book has already read well:</p>
+<ul>
+<li>its alphabet: what each letter and digit looks like in this typeface, up to 60 examples per character,</li>
+<li>its vocabulary: the words already read and how often they appear,</li>
+<li>its lines: the image of every line, and where each word sits in it.</li>
+</ul>
+<p>Example: "1833" in an 1845 army list. Five OCR readers, five times a 5: 1853, 1855, 1835. OpenCV splits the word into four ink blobs and compares each one with the book's own digits, taken from other lines: 1-8-3-3, similarity 0.97 to 0.99. The same word, searched as an image, appears three more times on another page. Every reading with a 5 is discarded because the drawing contradicts it.</p>
+<p>The rules that keep it honest:</p>
+<ul>
+<li>A character is never compared with examples from its own line.</li>
+<li>The drawing decides, by count and shape. Language models only vote.</li>
+<li>If nothing decides, only the doubtful letter is marked: di[?]o instead of a whole missing word.</li>
+<li>Stamps, stray strokes and dot leaders are recognised as not text and removed.</li>
+</ul>
+<p>First results, four test books, 67 pages:</p>
+<ul>
+<li>word gaps: 63 → 30</li>
+<li>only 33 of 6,005 lines change; the rest is identical</li>
+<li>character errors on a hand-transcribed page: 0.55% → 0.24%</li>
+</ul>
+<p>Still open: broken letters whose word appears nowhere else in the book, and a list scanned at 96 dpi where letters break or merge. Next step: full books of up to 150 pages, then production.</p>
+<p>Notes and figures: <a href="https://github.com/jachaos/archive-ocr-engine">jachaos/archive-ocr-engine</a></p>
+  </div>
+  <div class="after">
+    <a class="source" href="https://www.linkedin.com/feed/update/urn:li:activity:7533077576815292416/">Originally posted on LinkedIn ↗</a>
+    <ul class="pbox"><li><p class="label">Project</p><h3><img class="h-icon" src="../covers/icons/archive-ocr-engine.png" width="28" height="28" alt="">archive-ocr-engine</h3><p>An OCR engine for a historical archive that is not allowed to invent text.</p>
+      <div class="actions"><a class="btn" href="https://github.com/jachaos/archive-ocr-engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="../projects/archive-ocr-engine.html">All 9 posts →</a></div></li></ul>
+    <nav class="pager" aria-label="More posts"><a class="prev" href="should-we-restore-the-plates-with-ai.html"><b>← Older · No. 9</b><span>Should we restore the plates with AI?</span></a><span class="last">The latest one, for now.</span></nav>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><strong>Javier Chaos</strong><small>Hands-on Tech Lead & Software Architect</small></div>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="../feed.xml">RSS</a><a href="https://github.com/jachaos?tab=repositories">All repositories ↗</a></nav>
+</div></footer>
+</body>
+</html>
