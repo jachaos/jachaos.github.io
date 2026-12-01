@@ -7,6 +7,13 @@
   <description>Hands-on Tech Lead, Software Architect &amp; Product Engineer. Technical write-ups and the projects behind them.</description>
   <language>en</language>
   <item>
+    <title>Restoring historical documents without changing a single letter. Part 1: cleaning the page</title>
+    <link>https://jachaos.github.io/posts/restoring-historical-documents-part-1.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/restoring-historical-documents-part-1.html</guid>
+    <description>My earlier posts on this project were mostly text and numbers. This short video shows the processing pipeline behind those results: what happens to a scanned page before anyone tries to read it.</description>
+    <enclosure url="https://jachaos.github.io/img/restoring-part-1.jpg" type="image/jpeg" length="138827"/>
+  </item>
+  <item>
     <title>I stopped opening ports. Here&#x27;s the setup I use instead</title>
     <link>https://jachaos.github.io/posts/i-stopped-opening-ports.html</link>
     <guid isPermaLink="true">https://jachaos.github.io/posts/i-stopped-opening-ports.html</guid>

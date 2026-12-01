@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restoring historical documents without changing a single letter. Part 1: cleaning the page · Javier Chaos</title>
+<meta name="description" content="My earlier posts on this project were mostly text and numbers. This short video shows the processing pipeline behind those results: what happens to a scanned page before anyone tries to read it.">
+<meta name="author" content="Javier Chaos">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jachaos.github.io/posts/restoring-historical-documents-part-1.html">
+<link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javier Chaos">
+<meta property="og:title" content="Restoring historical documents without changing a single letter. Part 1: cleaning the page · Javier Chaos">
+<meta property="og:description" content="My earlier posts on this project were mostly text and numbers. This short video shows the processing pipeline behind those results: what happens to a scanned page before anyone tries to read it.">
+<meta property="og:url" content="https://jachaos.github.io/posts/restoring-historical-documents-part-1.html">
+<meta property="og:image" content="https://jachaos.github.io/og/restoring-historical-documents-part-1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=97efa646">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html">Javier Chaos</a>
+  <nav class="topnav" aria-label="Site">
+    <a class="opt" href="../index.html#projects">Projects</a>
+    <a class="opt" href="../index.html#posts">Posts &amp; articles</a>
+    <a class="hot" href="https://github.com/jachaos">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<section class="entry-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#posts">Posts and articles</a> / No. 12</p>
+  <p class="label"><b>No. 12</b> · Video</p>
+  <h1>Restoring historical documents without changing a single letter. Part 1: cleaning the page</h1>
+</div></section>
+<main class="entry">
+  <figure><video controls playsinline preload="metadata" poster="../img/restoring-part-1.jpg" width="1080" height="1350" aria-label="Video, 1 min 47 s, no sound: a page of a 1715 regulation restored from the scan, then the three rules, page classification, cleaning, letters rebuilt from their own typeface, four safeguards, small type, measured results and the first batch from a real archive"><source src="../video/restoring-scanned-documents-part-1.mp4" type="video/mp4"><img src="../img/restoring-part-1.jpg" width="1080" height="1350" alt="Video, 1 min 47 s, no sound: a page of a 1715 regulation restored from the scan, then the three rules, page classification, cleaning, letters rebuilt from their own typeface, four safeguards, small type, measured results and the first batch from a real archive"></video><figcaption><b>Fig.</b>Silent video, 1 min 47 s. Python and OpenCV, running locally.</figcaption></figure>
+  <div class="body">
+<p>My earlier posts on this project were mostly text and numbers. This short video shows the processing pipeline behind those results: what happens to a scanned page before anyone tries to read it.</p>
+<p>What it shows:</p>
+<ul>
+<li>Three rules no result may break: never swap a letter, never invent or erase ink, and when in doubt keep the original pixels.</li>
+<li>Every page is classified first (text, plate, cover or blank), because each category needs a different treatment.</li>
+<li>Bleed-through and paper tone are removed; dots and commas stay.</li>
+<li>Damaged letters are reconstructed from the average of their own typeface, with four safeguards against turning one letter into another: rotation, twins, word context and mixed types.</li>
+<li>Small type is restored using its own tone, not replaced.</li>
+<li>Every change is measured with two OCR engines before it is accepted. On a 1715 regulation, reading errors fell from 3.65% to 0.36% with one engine and from 1.12% to 0.82% with the other. On scans that are already clean the gain is small, sometimes negative.</li>
+<li>First batch from a real archive: 53 PDFs, 2,984 pages, 0.7 seconds per page on a single desktop PC.</li>
+</ul>
+<p>Python and OpenCV, running locally. No generative AI at any step.</p>
+<p>Part 2, another day.</p>
+<p>Notes: <a href="https://github.com/jachaos/archive-ocr-engine">jachaos/archive-ocr-engine</a></p>
+  </div>
+  <div class="after">
+    <a class="source" href="https://www.linkedin.com/feed/update/urn:li:activity:7533440846466252800/">Originally posted on LinkedIn ↗</a>
+    <ul class="pbox"><li><p class="label">Project</p><h3><img class="h-icon" src="../covers/icons/archive-ocr-engine.png" width="28" height="28" alt="">archive-ocr-engine</h3><p>An OCR engine for a historical archive that is not allowed to invent text.</p>
+      <div class="actions"><a class="btn" href="https://github.com/jachaos/archive-ocr-engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="../projects/archive-ocr-engine.html">All 11 posts →</a></div></li></ul>
+    <nav class="pager" aria-label="More posts"><a class="prev" href="i-stopped-opening-ports.html"><b>← Older · No. 11</b><span>I stopped opening ports</span></a><span class="last">The latest one, for now.</span></nav>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><strong>Javier Chaos</strong><small>Hands-on Tech Lead, Software Architect & Product Engineer</small></div>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="../feed.xml">RSS</a><a href="https://github.com/jachaos?tab=repositories">All repositories ↗</a></nav>
+</div></footer>
+</body>
+</html>
