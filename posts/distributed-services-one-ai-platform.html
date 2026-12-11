@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributed services, one AI platform · Javier Chaos</title>
+<meta name="description" content="The Archivo de Uniformidad Militar Española started as an OCR engine. Today it is a distributed AI platform: web apps, local AI models, an OCR pipeline, full-text and vector search and a research…">
+<meta name="author" content="Javier Chaos">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jachaos.github.io/posts/distributed-services-one-ai-platform.html">
+<link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javier Chaos">
+<meta property="og:title" content="Distributed services, one AI platform · Javier Chaos">
+<meta property="og:description" content="The Archivo de Uniformidad Militar Española started as an OCR engine. Today it is a distributed AI platform: web apps, local AI models, an OCR pipeline, full-text and vector search and a research…">
+<meta property="og:url" content="https://jachaos.github.io/posts/distributed-services-one-ai-platform.html">
+<meta property="og:image" content="https://jachaos.github.io/og/distributed-services-one-ai-platform.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=97efa646">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html">Javier Chaos</a>
+  <nav class="topnav" aria-label="Site">
+    <a class="opt" href="../index.html#projects">Projects</a>
+    <a class="opt" href="../index.html#posts">Posts &amp; articles</a>
+    <a class="hot" href="https://github.com/jachaos">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<section class="entry-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#posts">Posts and articles</a> / No. 18</p>
+  <p class="label"><b>No. 18</b> · Post</p>
+  <h1>Distributed services, one AI platform</h1>
+</div></section>
+<main class="entry">
+  <figure><img src="../img/architecture.jpg" width="1200" height="1500" alt="Architecture diagram: Distributed services, one AI platform. Three stacks of services by role: archive and knowledge (archive files, search index, archive web app, librarian, reconstruction drawings, a vision model), AI and OCR engine (OCR results, page cleaning, PaddleOCR, local language models, OCR orchestrator, research agent) and corpus and review (corpus data, corpus viewer and API, an OCR model gateway). Each stack connects through one outbound Cloudflare Tunnel to a Zero Trust plane that browsers, laptops and phones reach from anywhere. Arcs show model calls between nodes and documents going in and results coming out. Cloud models appear only if enabled."><figcaption><b>Fig.</b>The platform&#x27;s architecture: services grouped by role, one outbound tunnel per node, access checked per service.</figcaption></figure>
+  <div class="body">
+<p>The Archivo de Uniformidad Militar Española started as an OCR engine. Today it is a distributed AI platform: web apps, local AI models, an OCR pipeline, full-text and vector search and a research agent, running on separate nodes as one system.</p>
+<p>How it fits together:</p>
+<ul>
+<li>Nodes by role: archive and knowledge, the AI and OCR engine, corpus review.</li>
+<li>Zero open ports: each node opens one outbound tunnel to Cloudflare, and Zero Trust checks access service by service.</li>
+<li>Authenticated internal calls: services reach each other through the same tunnels. The OCR orchestrator sends work to vision models on other nodes, each behind its own gateway and token.</li>
+<li>Local models first: cloud models (DeepSeek, Gemini, OpenAI) are opt-in and only run when I switch them on.</li>
+<li>Clear boundaries: the corpus viewer sends documents in and collects the results. The research agent is not published at all; it is reached only over SSH.</li>
+<li>Horizontal scaling: to add capacity, add a node with its own tunnel. That is how the latest one joined.</li>
+</ul>
+<p>Next step: an MCP server, so AI agents can use the archive for research — searching the corpus, opening a page at its exact line, and following a piece of uniform from a photograph to every text that names it. Same rule as the viewer: every answer leads back to its page.</p>
+<p>What would you ask an AI agent with a 300,000-page historical archive at hand?</p>
+  </div>
+  <div class="after">
+    <a class="source" href="https://www.linkedin.com/feed/update/urn:li:activity:7537132318428385281/">Originally posted on LinkedIn ↗</a>
+    <ul class="pbox"><li><p class="label">Project</p><h3><img class="h-icon" src="../covers/icons/archive-ocr-engine.png" width="28" height="28" alt="">archive-ocr-engine</h3><p>An OCR engine for a historical archive that is not allowed to invent text.</p>
+      <div class="actions"><a class="btn" href="https://github.com/jachaos/archive-ocr-engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="../projects/archive-ocr-engine.html">All 15 posts →</a></div></li></ul>
+    <nav class="pager" aria-label="More posts"><a class="prev" href="mazarron-to-cartagena-1939.html"><b>← Older · No. 17</b><span>Mazarrón to Cartagena, 21 March 1939</span></a><span class="last">The latest one, for now.</span></nav>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><strong>Javier Chaos</strong><small>Hands-on Tech Lead, Software Architect & Product Engineer</small></div>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="../feed.xml">RSS</a><a href="https://github.com/jachaos?tab=repositories">All repositories ↗</a></nav>
+</div></footer>
+</body>
+</html>

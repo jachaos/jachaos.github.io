@@ -7,6 +7,48 @@
   <description>Hands-on Tech Lead, Software Architect &amp; Product Engineer. Technical write-ups and the projects behind them.</description>
   <language>en</language>
   <item>
+    <title>Distributed services, one AI platform</title>
+    <link>https://jachaos.github.io/posts/distributed-services-one-ai-platform.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/distributed-services-one-ai-platform.html</guid>
+    <description>The Archivo de Uniformidad Militar Española started as an OCR engine. Today it is a distributed AI platform: web apps, local AI models, an OCR pipeline, full-text and vector search and a research agent, running on separate nodes as one system.</description>
+    <enclosure url="https://jachaos.github.io/img/architecture.jpg" type="image/jpeg" length="199544"/>
+  </item>
+  <item>
+    <title>Mazarrón to Cartagena, 21 March 1939, 17:30</title>
+    <link>https://jachaos.github.io/posts/mazarron-to-cartagena-1939.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/mazarron-to-cartagena-1939.html</guid>
+    <description>A brigade&#x27;s daily report, eleven days before the end of the Spanish Civil War.</description>
+    <enclosure url="https://jachaos.github.io/img/telegram-1939.jpg" type="image/jpeg" length="138195"/>
+  </item>
+  <item>
+    <title>The corpus viewer: from a detail in a photograph to every page that mentions it</title>
+    <link>https://jachaos.github.io/posts/the-corpus-viewer.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/the-corpus-viewer.html</guid>
+    <description>The Archivo de Uniformidad Militar Española is a corpus of regulations, army lists, plates and photographs. The viewer is where it all connects. This video follows a single detail from start to finish: the breast star of the Order of San Hermenegildo on a brigadier general&#x27;s chest.</description>
+    <enclosure url="https://jachaos.github.io/img/corpus-viewer.jpg" type="image/jpeg" length="63024"/>
+  </item>
+  <item>
+    <title>Who watches the watchers? How we build the checks around AI</title>
+    <link>https://jachaos.github.io/posts/who-watches-the-watchers.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/who-watches-the-watchers.html</guid>
+    <description>&lt;p&gt;&lt;em&gt;Part II of II. Read Part I first: AI is an opinion. The expert owns the decision&lt;/em&gt;&lt;/p&gt;</description>
+    <enclosure url="https://jachaos.github.io/img/ai-part-2.jpg" type="image/jpeg" length="42041"/>
+  </item>
+  <item>
+    <title>From Pearl Harbor to Room 3441: the journey of one telegram</title>
+    <link>https://jachaos.github.io/posts/from-pearl-harbor-to-room-3441.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/from-pearl-harbor-to-room-3441.html</guid>
+    <description>The U.S. National Archives and Records Administration has recovered the War Department&#x27;s copy of a nine-word dispatch from 7 December 1941, and has just shared it. The words are famous. The margins tell how they travelled.</description>
+    <enclosure url="https://jachaos.github.io/img/pearl-harbor.jpg" type="image/jpeg" length="192898"/>
+  </item>
+  <item>
+    <title>AI is an opinion. The expert owns the decision</title>
+    <link>https://jachaos.github.io/posts/ai-is-an-opinion.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/ai-is-an-opinion.html</guid>
+    <description>&lt;p&gt;&lt;em&gt;Part I of II. Part II follows on Friday.&lt;/em&gt;&lt;/p&gt;</description>
+    <enclosure url="https://jachaos.github.io/img/ai-part-1.jpg" type="image/jpeg" length="49521"/>
+  </item>
+  <item>
     <title>Restoring historical documents without changing a single letter. Part 1: cleaning the page</title>
     <link>https://jachaos.github.io/posts/restoring-historical-documents-part-1.html</link>
     <guid isPermaLink="true">https://jachaos.github.io/posts/restoring-historical-documents-part-1.html</guid>

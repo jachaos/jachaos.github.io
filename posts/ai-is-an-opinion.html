@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI is an opinion. The expert owns the decision · Javier Chaos</title>
+<meta name="description" content="&lt;p&gt;&lt;em&gt;Part I of II. Part II follows on Friday.&lt;/em&gt;&lt;/p&gt;">
+<meta name="author" content="Javier Chaos">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jachaos.github.io/posts/ai-is-an-opinion.html">
+<link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javier Chaos">
+<meta property="og:title" content="AI is an opinion. The expert owns the decision · Javier Chaos">
+<meta property="og:description" content="&lt;p&gt;&lt;em&gt;Part I of II. Part II follows on Friday.&lt;/em&gt;&lt;/p&gt;">
+<meta property="og:url" content="https://jachaos.github.io/posts/ai-is-an-opinion.html">
+<meta property="og:image" content="https://jachaos.github.io/og/ai-is-an-opinion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=97efa646">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html">Javier Chaos</a>
+  <nav class="topnav" aria-label="Site">
+    <a class="opt" href="../index.html#projects">Projects</a>
+    <a class="opt" href="../index.html#posts">Posts &amp; articles</a>
+    <a class="hot" href="https://github.com/jachaos">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<section class="entry-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#posts">Posts and articles</a> / No. 13</p>
+  <p class="label"><b>No. 13</b> · Article</p>
+  <h1>AI is an opinion. The expert owns the decision</h1>
+</div></section>
+<main class="entry">
+  <figure><img src="../img/ai-part-1.jpg" width="1200" height="675" alt="Cover: AI is an opinion. The expert owns the decision. Part I of II"></figure>
+  <div class="body">
+<p><em>Part I of II. Part II follows on Friday.</em></p>
+
+<p>AI has changed how much I can get done. It hasn't changed who is responsible for the result. I work with several AI models every day: on an OCR pipeline for historical documents, on code, on long formal documents, and on the website and marketing of a small business.</p>
+
+<p>A model behaves like a very fast, very well-read colleague with blind spots, and it sounds just as sure when it is wrong as when it is right. So I treat each answer as evidence to be checked, never as authority. And I keep the decision.</p>
+
+<p>That last part only works if the person deciding knows the work. AI always has something to add: a beginner learns faster, an expert goes further. Whether you come out ahead depends on how you use it. The risk is using it to replace knowledge you don't have, and trusting what comes back. This first part is about where models fail and why the person in the middle has to know the craft. The second is about the checks we build so that nobody has to be right every time.</p>
+
+<h2>Where it goes wrong</h2>
+
+<p>These are the failures I see most often:</p>
+
+<ul><li><strong>Two models, two readings.</strong> Given the same document, two models give two different accounts of what it says.</li><li><strong>Long sessions drift.</strong> A model forgets constraints set at the start, repeats a mistake after being corrected, or can't let go of its first line of reasoning.</li><li><strong>Asked to fix, it starts over.</strong> Ask an image model to correct one detail and you often get a new image instead.</li><li><strong>It anchors on your examples.</strong> Give it a list and it tends to stay inside it.</li><li><strong>It drops things silently.</strong> As the context grows, requirements disappear without a word.</li></ul>
+
+<p>None of these failures shows in the model's tone. Even a critique depends on how you ask for it: when I asked four models to be critical of this diagnosis, one opened by agreeing with everything, and the same model, prompted differently later, pushed back hard.</p>
+
+<p>Two cases from our projects show the pattern.</p>
+
+<p><strong>Reading words nobody could read.</strong> In the OCR pipeline, the words that the two local OCR readers can't agree on go to larger models (a step still in testing first tries to match them against the rest of the book). I compared a Gemini model and an OpenAI model on the same 100 gaps and neither won: one turned an old long s into an f, the other added a digit that wasn't on the page. In a test, a local model acting as judge picked the correct reading in roughly two thirds to three quarters of cases, depending on the test. So no single model's reading stands as final on its own: two readers from different families must agree, or the word goes on to the next step. What only a larger model can read is kept as provisional and flagged for a person to review, and a word nothing can read is marked illegible, never guessed.</p>
+
+<p><img alt="OCR pipeline · how an unreadable word is resolved" src="../img/ai-p1-1-ocr-ladder.jpg" /></p>
+<p><em>OCR pipeline · how an unreadable word is resolved</em></p>
+<p><strong>Reviewing code.</strong> Every change we make is reviewed by a model from another family. On one program it caught real bugs: a crash on documents with too few samples of a letter, file paths with accents that failed on Windows, old pages leaking into the output when a folder was reused. Then the fix for one of its findings made the program treat heavier and lighter impressions of the same letter as rivals, and some letters stopped being restored. Only a before-and-after comparison on the same pages caught it. The review was right about the bugs, and the fix it led to still broke something.</p>
+
+<p>A second opinion is useful and wrong in places; telling which is which is the expert's job.</p>
+
+<h2>Not just any human</h2>
+
+<p>That person is the point of this first part. AI is available to everyone; the judgement to use it well is not. The question is not whether AI helps, but whether you can tell when it is helping and when it is leading you astray. If I'm not a lawyer, AI can help me understand my case and ask my lawyer better questions. If I let it stand in for the lawyer, I may not find out it was wrong until it is too late. I see the same in software: people with no technical background ship apps built with AI that work on the surface and carry errors and security holes underneath, because they had no way of knowing what a solid application looks like.</p>
+
+<p><img alt="Two ways to use the same tool · the difference is whether you can check the answer" src="../img/ai-p1-2-two-uses.jpg" /></p>
+<p><em>Two ways to use the same tool · the difference is whether you can check the answer</em></p>
+<p>The research shows both sides:</p>
+
+<ul><li><strong>Same advice, different outcome.</strong> In a field experiment with 640 small-business owners in Kenya, half were given a GPT-4 business mentor. On average it made no measurable difference. Underneath that average, owners who were already doing well may have gained more than 15%, and the weakest did nearly 10% worse. High and low performers asked similar questions and got similar advice; the difference was in which advice they chose to act on (<a href="https://pubsonline.informs.org/doi/10.1287/mnsc.2024.06909">Otis et al., Management Science</a>).</li><li><strong>Less secure, more confident.</strong> Developers using an AI assistant wrote less secure code and were more likely to believe it was secure (<a href="https://arxiv.org/abs/2211.03622">Perry et al., Stanford, ACM CCS 2023</a>).</li><li><strong>It looks easy until it isn't.</strong> Consultants using GPT-4 on a task just outside what it does well were 19 percentage points less likely to get it right than colleagues without AI, and nothing in the output warned them (<a href="https://pubsonline.informs.org/doi/full/10.1287/orsc.2025.21838">Dell'Acqua et al., Organization Science, 2026; 758 BCG consultants, 373 of them on this task</a>).</li><li><strong>And the other side.</strong> Where the task is well defined, beginners gain the most: novice and low-skilled customer-support staff resolved 34% more issues per hour with an AI assistant, while the most experienced barely changed (<a href="https://www.nber.org/papers/w31161">Brynjolfsson, Li and Raymond, NBER</a>).</li></ul>
+
+<p><img alt="What the studies above found · gains and losses with the same kind of tool" src="../img/ai-p1-3-studies.jpg" /></p>
+<p><em>What the studies above found · gains and losses with the same kind of tool</em></p>
+<p>These studies used models from 2020 to 2023. The models are better now; I haven't seen evidence that the pattern has gone away.</p>
+
+<p>One more study shows what happens when the AI itself is wrong:</p>
+
+<p><img alt="Dratsch et al., Radiology, 2023 · 27 radiologists (11 inexperienced, 11 moderately experienced, 5 very experienced); 40 test cases, 12 with a deliberately wrong suggestion from a purported AI; the moderately experienced group (81.3% / 24.8%) is not shown" src="../img/ai-p1-4-radiology.jpg" /></p>
+<p><em>Dratsch et al., Radiology, 2023 · 27 radiologists (11 inexperienced, 11 moderately experienced, 5 very experienced); 40 test cases, 12 with a deliberately wrong suggestion from a purported AI; the moderately experienced group (81.3% / 24.8%) is not shown</em></p>
+<p>Experience made people far more resistant to a wrong answer, though never immune (<a href="https://pubs.rsna.org/doi/10.1148/radiol.222176">Dratsch et al., Radiology</a>). So the person in the middle needs enough knowledge to judge, and a process that doesn't depend on judging well every time. That process is Part II.</p>
+
+<h2>The person in the middle</h2>
+
+<p>In our projects the human isn't a final approval step but the orchestrator: one person coordinating agents and models from different families, who knows the work well enough to challenge them, check them and recognise when they are wrong.</p>
+
+<p><strong>A website for a small business.</strong> The client is a small office-rental business, not a tech company. In six weeks, a WordPress site whose contact form had stopped working became a bilingual site with online room bookings, a price calculator, a management panel and an inbox that sorts email with AI. I didn't write the new site's C# code: I described what was needed, and Claude proposed it, built it and tested it on my machine. What I brought was not the code but the judgement: knowing what good code, good security and a reliable product look like, turned into rules:</p>
+
+<ul><li>A coordinating agent opens parallel threads (the site, ads, reports, client proposals) and remembers the project's rules so I don't have to repeat them: every price says whether VAT is included, no price is typed by hand when the code can work it out, room capacities are checked.</li><li>Every change goes through the cross-family review described in Part II. Here it caught a security problem in the panel, in code the first model had written, that nobody had seen.</li><li>Prices, commercial copy and ad budgets are human decisions, and no AI publishes anything: I do.</li></ul>
+
+<p><img alt="How we work on a small-business website · one person, one coordinator, parallel threads, a reviewer from another family" src="../img/ai-p1-5-small-business.jpg" /></p>
+<p><em>How we work on a small-business website · one person, one coordinator, parallel threads, a reviewer from another family</em></p>
+<p>Someone without that background could produce something that looks similar on the surface. The difference is in the failures they wouldn't know to look for.</p>
+
+<p><strong>Two second opinions, two kinds of judgement.</strong> When the site looked finished, Microsoft Copilot raised things the first model had never offered: figures need a visible date and method before an AI will quote them, and real client cases would convince more than more text. The same review proposed 10 to 20 near-identical landing pages and named competitors it couldn't confirm. We took the first and turned down the second. A pricing study showed the opposite of what we expected: we thought we looked expensive, the agent compared published prices from 35 centres in the city, marked every figure it couldn't verify, and showed we were in line with the market. The real problem was the headline price we led with. Whether to change it, and how, was our call. In both cases the AI did most of the legwork. The decision depended on knowledge the models did not have.</p>
+
+<h2>The expert's job is changing, not disappearing</h2>
+
+<p>AI is a fast drafter and a sharp critic, not a judge. Use it to learn, to go further, to get a second and a third opinion. The expert's work moves from producing every piece to setting the rules, judging what comes back and owning the decision.</p>
+
+<p>But an expert who has to check every line becomes the bottleneck, and gets tired. Part II is about what takes that weight: the checks, the tests and the metrics that do most of the watching, and the old question of who watches the watchers.</p>
+
+<p>AI is an opinion. The expert owns the decision.</p>
+
+<p>In your own field, how do you decide which AI answers you can trust?</p>
+  </div>
+  <div class="after">
+    <a class="source" href="https://www.linkedin.com/pulse/ai-opinion-expert-owns-decision-javier-chaos-sph1e/">Originally published on LinkedIn as an article ↗</a>
+    <ul class="pbox"><li><p class="label">Project</p><h3><img class="h-icon" src="../covers/icons/archive-ocr-engine.png" width="28" height="28" alt="">archive-ocr-engine</h3><p>An OCR engine for a historical archive that is not allowed to invent text.</p>
+      <div class="actions"><a class="btn" href="https://github.com/jachaos/archive-ocr-engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="../projects/archive-ocr-engine.html">All 15 posts →</a></div></li></ul>
+    <nav class="pager" aria-label="More posts"><a class="prev" href="restoring-historical-documents-part-1.html"><b>← Older · No. 12</b><span>Restoring historical documents without changing a single letter. Part 1</span></a><a class="next" href="from-pearl-harbor-to-room-3441.html"><b>Newer · No. 14 →</b><span>From Pearl Harbor to Room 3441</span></a></nav>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><strong>Javier Chaos</strong><small>Hands-on Tech Lead, Software Architect & Product Engineer</small></div>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="../feed.xml">RSS</a><a href="https://github.com/jachaos?tab=repositories">All repositories ↗</a></nav>
+</div></footer>
+</body>
+</html>

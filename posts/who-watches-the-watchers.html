@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who watches the watchers? How we build the checks around AI · Javier Chaos</title>
+<meta name="description" content="&lt;p&gt;&lt;em&gt;Part II of II. Read Part I first: AI is an opinion. The expert owns the decision&lt;/em&gt;&lt;/p&gt;">
+<meta name="author" content="Javier Chaos">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jachaos.github.io/posts/who-watches-the-watchers.html">
+<link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javier Chaos">
+<meta property="og:title" content="Who watches the watchers? How we build the checks around AI · Javier Chaos">
+<meta property="og:description" content="&lt;p&gt;&lt;em&gt;Part II of II. Read Part I first: AI is an opinion. The expert owns the decision&lt;/em&gt;&lt;/p&gt;">
+<meta property="og:url" content="https://jachaos.github.io/posts/who-watches-the-watchers.html">
+<meta property="og:image" content="https://jachaos.github.io/og/who-watches-the-watchers.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=97efa646">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html">Javier Chaos</a>
+  <nav class="topnav" aria-label="Site">
+    <a class="opt" href="../index.html#projects">Projects</a>
+    <a class="opt" href="../index.html#posts">Posts &amp; articles</a>
+    <a class="hot" href="https://github.com/jachaos">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<section class="entry-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#posts">Posts and articles</a> / No. 15</p>
+  <p class="label"><b>No. 15</b> · Article</p>
+  <h1>Who watches the watchers? How we build the checks around AI</h1>
+</div></section>
+<main class="entry">
+  <figure><img src="../img/ai-part-2.jpg" width="1200" height="675" alt="Cover: Who watches the watchers? How we build the checks around AI. Part II of II"></figure>
+  <div class="body">
+<p><em>Part II of II. Read Part I first: AI is an opinion. The expert owns the decision</em></p>
+
+<p>In Part I, I argued that AI is an opinion and the expert owns the decision. The catch: few teams can review code at the pace AI writes it, and no expert can read every line for long. So the expert designs the checks, and the checks do most of the watching. This is how we do it in our projects: an OCR pipeline for historical documents, the programs around it, and a small business website.</p>
+
+<h2>Agreement is not proof</h2>
+
+<p>The first temptation is to let models check each other. It helps, but less than it seems.</p>
+
+<ul><li>Copies of the same model share their training, so I expect them to share blind spots and to agree while getting it wrong.</li><li>Models from different families are only somewhat better: they learned from much of the same data. In a study of more than 350 models, when two models were both wrong they picked the same wrong answer about 60% of the time on one multiple-choice benchmark, and the more accurate models stayed highly correlated even across providers (<a href="https://proceedings.mlr.press/v267/kim25e.html">Kim et al., ICML 2025</a>).</li><li>A model asked to judge tends to prefer its own output (<a href="https://arxiv.org/abs/2404.13076">Panickssery et al., NeurIPS 2024</a>).</li></ul>
+
+<p>So four models agreeing is still one kind of evidence. A test, a primary source and a person are different kinds, though not automatically independent ones. We use models to find problems, and other things to decide. There are two places where we do rely on a model's reading. The first reading of a word in the OCR pipeline is accepted when two readers from different families return the same word. And at the last step a larger model's reading is kept, but only as provisional and flagged for a person to review. Both are calculated risks, not proof, which is why the pipeline is measured against pages transcribed by hand.</p>
+
+<p><img alt="Kinds of evidence · models find problems, checks of another kind decide" src="../img/ai-p2-1-kinds-of-evidence.jpg" /></p>
+<p><em>Kinds of evidence · models find problems, checks of another kind decide</em></p>
+<h2>Critics with evidence, from another family</h2>
+
+<p>The cross-family review from Part I has rules of its own:</p>
+
+<ul><li>It works on a read-only copy, and a script refuses to hand it anything that looks like a secret, because everything it reads is sent to a model on someone else's servers.</li><li>It must give file, line and reason, and say how it knows: read in the code, seen in a real output, or deduced and still to be run. A model doesn't win by sounding sure; it wins by showing where.</li><li>Findings are accepted, rejected or downgraded one by one, each with a reason. Rejected ones go on a list it reads next time, so we don't argue the same point twice.</li><li>It reviews data too: written descriptions are checked against the historical regulations they come from, quoting the exact text and page.</li></ul>
+
+<p><img alt="Code review routine · every change, every time" src="../img/ai-p2-2-review-routine.jpg" /></p>
+<p><em>Code review routine · every change, every time</em></p>
+<p>On our image-cleaning editor, one review returned six findings we rated serious and eleven medium. Not all of them held up. A review is evidence, not a verdict.</p>
+
+<h2>Every fix is reviewed again</h2>
+
+<p>The rounds don't shrink neatly. Each time we fix what the reviewers asked for and send it back, they confirm the fixes and find new problems, some caused by the fixes themselves. So we iterate until nothing material is left. Even that isn't proof: once, after a round with no blockers, one more reviewer, told to be unusually critical, found contradictions the others had missed.</p>
+
+<h2>Rules live in code, not in the prompt</h2>
+
+<p>A model can ignore a prompt; it can't skip a check in code it isn't allowed to edit. The OCR pipeline doesn't ask a model to please not invent text: it accepts a reading as final only when a second, separate check confirms it; anything else stays provisional or is marked illegible. Cheap, local steps go first. In the version we are testing, when the two local readers disagree the word is matched visually against the book's own words, and when that match clears a strict threshold no larger model is asked. Every digit is validated against deterministic rules. The larger models only see what those steps can't settle.</p>
+
+<h2>Passing the tests is not the same as getting better</h2>
+
+<p>Tests are the gate, but they have limits:</p>
+
+<ul><li>Tests written by AI need auditing too: a test written from a misread requirement just automates the mistake, and no test catches a requirement nobody wrote down.</li><li>Models aren't deterministic. The code around the model is tested like any other code, and where the model's output varies, tests check properties and ranges, with the model version pinned and runs repeated to catch flaky results.</li><li>Passing is one challenge; knowing whether this version is better than the last is another. Every change is compared with the previous version on the same documents, never on the data it was tuned with.</li></ul>
+
+<p>The metric has to be the real goal. In our document work it is the OCR itself: if it reads more, and reads better, we are on the right track; if not, we go back and look. This is what happened when a test version of the pipeline started resolving unreadable words from the book's own vocabulary. Fewer gaps would mean nothing if the new readings were wrong, so the second measure is character errors against a page transcribed by hand:</p>
+
+<p><img alt="OCR test bench, test version not yet in production · unresolved gaps across four test books; character errors on one page checked in full" src="../img/ai-p2-3-ocr-bench.jpg" /></p>
+<p><em>OCR test bench, test version not yet in production · unresolved gaps across four test books; character errors on one page checked in full</em></p>
+<p>A comparison report marks each page as better, the same or worse, so a change that helps one page and hurts another can't hide behind an average. Where there is no metric, like the reading order of a page, I review a sample myself, up to 100 cases at a time, blind: the options are anonymised and shuffled, so I don't know which one the model picked.</p>
+
+<h2>So who watches the watchers?</h2>
+
+<p>The strongest objection to all this is fair. Teams with strict types, thorough tests, CI, gradual rollouts and automatic rollback already ship AI-written code without a person reading every line. That can work, but not because the AI is an authority: the tests are the gate, and people own both its design and the decision to ship. The human work moves from reading code to designing and auditing what approves it. And when AI writes the tests too, the question only moves up a level: someone still has to decide what the tests must catch.</p>
+
+<p>That is the answer to the question in the title. Not more models watching each other, and not a person reading everything. The watcher is the environment: a compiler, a test bench, a primary source, a metric tied to the real goal. And behind it, the person who built it and knows what it has to catch: the expert from Part I.</p>
+
+<p><img alt="Who watches the watchers · the environment approves the work; the expert designs it and decides what ships" src="../img/ai-p2-4-watchers.jpg" /></p>
+<p><em>Who watches the watchers · the environment approves the work; the expert designs it and decides what ships</em></p>
+<p>AI is an opinion, however many models agree. Validation, not confidence, is the authority.</p>
+
+<p>What checks does your team trust enough to let AI-written work through?</p>
+  </div>
+  <div class="after">
+    <a class="source" href="https://www.linkedin.com/pulse/who-watches-watchers-how-we-build-checks-around-ai-javier-chaos-ml3oe/">Originally published on LinkedIn as an article ↗</a>
+    <ul class="pbox"><li><p class="label">Project</p><h3><img class="h-icon" src="../covers/icons/archive-ocr-engine.png" width="28" height="28" alt="">archive-ocr-engine</h3><p>An OCR engine for a historical archive that is not allowed to invent text.</p>
+      <div class="actions"><a class="btn" href="https://github.com/jachaos/archive-ocr-engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="../projects/archive-ocr-engine.html">All 15 posts →</a></div></li><li><p class="label">Project</p><h3><img class="h-icon" src="../covers/icons/limpiapaginas.png" width="28" height="28" alt="">LimpiaPáginas</h3><p>Visual editor to clean scanned pages before OCR.</p>
+      <div class="actions"><a class="btn" href="https://github.com/jachaos/limpiapaginas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="../projects/limpiapaginas.html">All 2 posts →</a></div></li></ul>
+    <nav class="pager" aria-label="More posts"><a class="prev" href="from-pearl-harbor-to-room-3441.html"><b>← Older · No. 14</b><span>From Pearl Harbor to Room 3441</span></a><a class="next" href="the-corpus-viewer.html"><b>Newer · No. 16 →</b><span>The corpus viewer</span></a></nav>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><strong>Javier Chaos</strong><small>Hands-on Tech Lead, Software Architect & Product Engineer</small></div>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="../feed.xml">RSS</a><a href="https://github.com/jachaos?tab=repositories">All repositories ↗</a></nav>
+</div></footer>
+</body>
+</html>
