@@ -7,6 +7,13 @@
   <description>Hands-on Tech Lead, Software Architect &amp; Product Engineer. Technical write-ups and the projects behind them.</description>
   <language>en</language>
   <item>
+    <title>Not everything we digitise is a printed book</title>
+    <link>https://jachaos.github.io/posts/not-everything-we-digitise-is-a-printed-book.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/not-everything-we-digitise-is-a-printed-book.html</guid>
+    <description>Not everything we digitise is a printed book. This one is a photo album kept by a midshipman of the training ship Juan Sebastián de Elcano in the 1930s, full of photographs, postcards, menus, cuttings and cards.</description>
+    <enclosure url="https://jachaos.github.io/img/elcano-album.jpg" type="image/jpeg" length="181067"/>
+  </item>
+  <item>
     <title>Distributed services, one AI platform</title>
     <link>https://jachaos.github.io/posts/distributed-services-one-ai-platform.html</link>
     <guid isPermaLink="true">https://jachaos.github.io/posts/distributed-services-one-ai-platform.html</guid>
