@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The archive now speaks MCP · Javier Chaos</title>
+<meta name="description" content="On Friday I said the next step was an MCP server, so AI agents could use the archive for research. It is running.">
+<meta name="author" content="Javier Chaos">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jachaos.github.io/posts/the-archive-now-speaks-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javier Chaos">
+<meta property="og:title" content="The archive now speaks MCP · Javier Chaos">
+<meta property="og:description" content="On Friday I said the next step was an MCP server, so AI agents could use the archive for research. It is running.">
+<meta property="og:url" content="https://jachaos.github.io/posts/the-archive-now-speaks-mcp.html">
+<meta property="og:image" content="https://jachaos.github.io/og/the-archive-now-speaks-mcp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=97efa646">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html">Javier Chaos</a>
+  <nav class="topnav" aria-label="Site">
+    <a class="opt" href="../index.html#projects">Projects</a>
+    <a class="opt" href="../index.html#posts">Posts &amp; articles</a>
+    <a class="hot" href="https://github.com/jachaos">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<section class="entry-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#posts">Posts and articles</a> / No. 19</p>
+  <p class="label"><b>No. 19</b> · Post</p>
+  <h1>The archive now speaks MCP</h1>
+</div></section>
+<main class="entry">
+  <figure><img src="../img/archive-mcp-server.jpg" width="1200" height="750" alt="Text card: MCP server, ten read-only tools. The archive now speaks MCP. Search the full text of about 800,000 records; read a whole page in reading order, or a passage across pages; look up periods, conflicts, corps, ranks, units and regulations; find plates and photographs, and check the page image. Every passage, page and image comes back with its source: title, year, printed page, PDF page and record id. For now, only my own agents use it. Never direct writes."><figcaption><b>Fig.</b>What an AI agent can do with the archive through MCP, and what every answer carries.</figcaption></figure>
+  <div class="body">
+<p>On Friday I said the next step was an MCP server, so AI agents could use the archive for research. It is running.</p>
+<p>The Archivo de Uniformidad Militar Española now speaks MCP (Model Context Protocol), the standard AI assistants use to call external tools. MCP-compatible agents can discover and use its research tools without a custom integration:</p>
+<ul>
+<li>search the full text of about 800,000 records from books, regulations, army lists and official gazettes,</li>
+<li>read a whole page in reading order, or a passage that runs across pages,</li>
+<li>look up the reference catalogues: periods, conflicts, corps, ranks, units, regulations,</li>
+<li>find plates and photographs, and look at the page image to check the OCR.</li>
+</ul>
+<p>Ten tools, all read-only. Every passage, page and image comes back with its source reference: title, year, printed page, PDF page and record id.</p>
+<p>The server also hands the agent the research rules, the same ones a person follows:</p>
+<ul>
+<li>always cite;</li>
+<li>distrust the OCR in figures and names;</li>
+<li>the year a book was published is not the year it describes;</li>
+<li>in uniforms the regulation decides: a piece seen in a photograph does not become regulation;</li>
+<li>colourised photographs are reconstructions;</li>
+<li>never fill a gap from memory.</li>
+</ul>
+<p>How it is built:</p>
+<ul>
+<li>Part of the corpus viewer itself (.NET 10, the official MCP C# SDK), not a separate service.</li>
+<li>Read-only in three layers: the database opens read-only, no tool writes, and the gateway restricts HTTP methods and only accepts MCP requests at the designated endpoint.</li>
+<li>An API key, lockouts after failed attempts, rate limits and size caps on text and images.</li>
+<li>Reviewed in three rounds by DeepSeek and once by Gemini and Copilot. Tested with a real MCP client through the tunnel: 71 of 71 checks passed.</li>
+</ul>
+<p>For now only my own agents use it. Before opening it to others: rights on post-1975 sources, living people in photographs and army lists, one key per user, and a queue where agents propose corrections that I review. Never direct writes.</p>
+<p>What would you research first with an agent that can trace every finding back to its page?</p>
+  </div>
+  <div class="after">
+    <a class="source" href="https://www.linkedin.com/feed/update/urn:li:activity:7538151073103106049/">Originally posted on LinkedIn ↗</a>
+    <ul class="pbox"><li><p class="label">Project</p><h3><img class="h-icon" src="../covers/icons/archive-ocr-engine.png" width="28" height="28" alt="">archive-ocr-engine</h3><p>An OCR engine for a historical archive that is not allowed to invent text.</p>
+      <div class="actions"><a class="btn" href="https://github.com/jachaos/archive-ocr-engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Code on GitHub</a><a class="btn quiet" href="../projects/archive-ocr-engine.html">All 17 posts →</a></div></li></ul>
+    <nav class="pager" aria-label="More posts"><a class="prev" href="distributed-services-one-ai-platform.html"><b>← Older · No. 18</b><span>Distributed services, one AI platform</span></a><a class="next" href="not-everything-we-digitise-is-a-printed-book.html"><b>Newer · No. 20 →</b><span>Not everything we digitise is a printed book</span></a></nav>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><strong>Javier Chaos</strong><small>Hands-on Tech Lead, Software Architect & Product Engineer</small></div>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="../feed.xml">RSS</a><a href="https://github.com/jachaos?tab=repositories">All repositories ↗</a></nav>
+</div></footer>
+</body>
+</html>

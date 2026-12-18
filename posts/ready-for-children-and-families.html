@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a working game to one ready for children and families · Javier Chaos</title>
+<meta name="description" content="Yesterday I shared Grimoire of Numbers, the maths game for children aged 4 to 10 that Carlos Muñoz and I built with AI. It&#x27;s now live for everyone: [math.octisa.com](https://math.octisa.com)">
+<meta name="author" content="Javier Chaos">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jachaos.github.io/posts/ready-for-children-and-families.html">
+<link rel="alternate" type="application/rss+xml" title="Javier Chaos: posts and articles" href="https://jachaos.github.io/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javier Chaos">
+<meta property="og:title" content="From a working game to one ready for children and families · Javier Chaos">
+<meta property="og:description" content="Yesterday I shared Grimoire of Numbers, the maths game for children aged 4 to 10 that Carlos Muñoz and I built with AI. It&#x27;s now live for everyone: [math.octisa.com](https://math.octisa.com)">
+<meta property="og:url" content="https://jachaos.github.io/posts/ready-for-children-and-families.html">
+<meta property="og:image" content="https://jachaos.github.io/og/ready-for-children-and-families.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=97efa646">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html">Javier Chaos</a>
+  <nav class="topnav" aria-label="Site">
+    <a class="opt" href="../index.html#projects">Projects</a>
+    <a class="opt" href="../index.html#posts">Posts &amp; articles</a>
+    <a class="hot" href="https://github.com/jachaos">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<section class="entry-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#posts">Posts and articles</a> / No. 22</p>
+  <p class="label"><b>No. 22</b> · Post</p>
+  <h1>From a working game to one ready for children and families</h1>
+</div></section>
+<main class="entry">
+  <figure><img src="../img/grimoire-of-numbers.jpg" width="1200" height="630" alt="Grimoire of Numbers title art: an ornate golden emblem reading &#x27;Welcome to Grimoire of Numbers&#x27; with a pi symbol, surrounded by an open spell book, an abacus and number cards, on a dark slate background."><figcaption><b>Fig.</b>Grimoire of Numbers is now live for everyone at math.octisa.com.</figcaption></figure>
+  <div class="body">
+<p>Yesterday I shared Grimoire of Numbers, the maths game for children aged 4 to 10 that Carlos Muñoz and I built with AI. It's now live for everyone: <a href="https://math.octisa.com">math.octisa.com</a></p>
+<p>AI gave us a working game in a morning. It didn't give us something ready for children and families. That took from yesterday afternoon until today:</p>
+<ul>
+<li><strong>Privacy.</strong> Nickname and password, progress saved on the server. Nicknames and progress encrypted, passwords protected with scrypt. No email addresses, timestamps or activity logs stored by the game, and no cookies.</li>
+<li><strong>Login protection.</strong> Limits on failed passwords, designed to slow down automated attacks without making it easy for a stranger to lock a child out, or to block a school that shares a connection.</li>
+<li><strong>More reviews.</strong> DeepSeek reviewed the code twice. A separate Claude agent then audited the server code without seeing the earlier findings: 4 serious issues, 7 medium, 11 minor. All four serious ones are fixed, each with its own test; there are 30 automated tests in all. One of the serious ones let you bypass the login lockout by sending many attempts at once.</li>
+<li><strong>Infrastructure, reviewed by hand.</strong> The Cloudflare configuration, HTTPS everywhere, TLS 1.3 enabled with TLS 1.2 as the minimum supported version, traffic only through Cloudflare, key-only server access, daily backups and the deployment itself. AI helped, but it didn't always get it right.</li>
+<li><strong>Performance.</strong> Artwork from 82 MB to 19 MB; the menu loads with 1.5 MB instead of 80. Phone layout rebuilt, and team play tested in production on several devices at once.</li>
+</ul>
+<p>One deliberate trade-off: a forgotten password can't be recovered, because we store no email.</p>
+<p>Pranta Dutta's article <a href="https://pranta.dev/blogs/ai-is-writing-all-the-code-whos-reviewing-it-please-dont-say-another-ai-3gd3"><em>AI is writing all the code. Who's reviewing it?</em></a> raises an uncomfortable point: AI reviewing AI can share the same blind spots. We saw both sides. Other models found real bugs, and tests help keep them from coming back. But the serious ones were in authentication, concurrency, encryption and transport security, where verification matters most. So before deploying, I also reviewed the repository myself. Not line by line, but checking that it made sense and that the code does what it should, not just that it looks like it does.</p>
+<p>And AI doesn't think for you. It doesn't know what's in your head; it works from the prompt and what you've told it. If TLS 1.3 matters to you, ask for it and check it, rather than assume it will be there. AI writes a functional game fast, but making it safe and private for real users is still the work.</p>
+<p>If you try it, tell us what breaks.</p>
+  </div>
+  <div class="after">
+    <a class="source" href="https://www.linkedin.com/feed/update/urn:li:activity:7539600541837053952/">Originally posted on LinkedIn ↗</a>
+    <ul class="pbox"></ul>
+    <nav class="pager" aria-label="More posts"><a class="prev" href="grimoire-of-numbers-how-many-prompts.html"><b>← Older · No. 21</b><span>Grimoire of Numbers</span></a><span class="last">The latest one, for now.</span></nav>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><strong>Javier Chaos</strong><small>Hands-on Tech Lead, Software Architect & Product Engineer</small></div>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javierchaos/">LinkedIn</a><a href="https://github.com/jachaos">GitHub</a><a href="../feed.xml">RSS</a><a href="https://github.com/jachaos?tab=repositories">All repositories ↗</a></nav>
+</div></footer>
+</body>
+</html>

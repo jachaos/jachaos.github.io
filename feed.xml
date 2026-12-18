@@ -7,11 +7,32 @@
   <description>Hands-on Tech Lead, Software Architect &amp; Product Engineer. Technical write-ups and the projects behind them.</description>
   <language>en</language>
   <item>
+    <title>From a working game to one ready for children and families</title>
+    <link>https://jachaos.github.io/posts/ready-for-children-and-families.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/ready-for-children-and-families.html</guid>
+    <description>Yesterday I shared Grimoire of Numbers, the maths game for children aged 4 to 10 that Carlos Muñoz and I built with AI. It&#x27;s now live for everyone: [math.octisa.com](https://math.octisa.com)</description>
+    <enclosure url="https://jachaos.github.io/img/grimoire-of-numbers.jpg" type="image/jpeg" length="197952"/>
+  </item>
+  <item>
+    <title>Grimoire of Numbers: how many prompts does it take?</title>
+    <link>https://jachaos.github.io/posts/grimoire-of-numbers-how-many-prompts.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/grimoire-of-numbers-how-many-prompts.html</guid>
+    <description>For days I&#x27;ve been seeing posts about apps and games built with a single prompt. I genuinely wonder how people do it, because it took us a bit more.</description>
+    <enclosure url="https://jachaos.github.io/img/grimoire-trailer.jpg" type="image/jpeg" length="143314"/>
+  </item>
+  <item>
     <title>Not everything we digitise is a printed book</title>
     <link>https://jachaos.github.io/posts/not-everything-we-digitise-is-a-printed-book.html</link>
     <guid isPermaLink="true">https://jachaos.github.io/posts/not-everything-we-digitise-is-a-printed-book.html</guid>
     <description>Not everything we digitise is a printed book. This one is a photo album kept by a midshipman of the training ship Juan Sebastián de Elcano in the 1930s, full of photographs, postcards, menus, cuttings and cards.</description>
     <enclosure url="https://jachaos.github.io/img/elcano-album.jpg" type="image/jpeg" length="181067"/>
+  </item>
+  <item>
+    <title>The archive now speaks MCP</title>
+    <link>https://jachaos.github.io/posts/the-archive-now-speaks-mcp.html</link>
+    <guid isPermaLink="true">https://jachaos.github.io/posts/the-archive-now-speaks-mcp.html</guid>
+    <description>On Friday I said the next step was an MCP server, so AI agents could use the archive for research. It is running.</description>
+    <enclosure url="https://jachaos.github.io/img/archive-mcp-server.jpg" type="image/jpeg" length="66108"/>
   </item>
   <item>
     <title>Distributed services, one AI platform</title>
